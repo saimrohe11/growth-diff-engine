@@ -154,7 +154,7 @@ Every sample artifact below was produced by executing the real engine against ou
 
 If **`growth-diff-engine`** (alongside `competitor-xray` and `cro-content-writer`) helps your team ship faster conversion upgrades, consider supporting ongoing open-source tooling:
 
-<a href="https://buymeacoffee.com/saimrohe11">
+<a href="https://buymeacoffee.com/saimrohe20w">
   <img src="https://img.shields.io/badge/Buy_Me_a_Coffee-Support_Open_Source-DC2626?style=for-the-badge&logo=buy-me-a-coffee&logoColor=white" alt="Buy Me a Coffee" />
 </a>
 
