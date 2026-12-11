@@ -1,0 +1,492 @@
+[
+  {
+    "ticketId": "CHG-01",
+    "title": "[P0] Fix broken primary CTA link returning HTTP 404",
+    "priority": "P0",
+    "pxlScore": 100,
+    "severity": "critical",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P0",
+      "cro",
+      "growth-diff-engine",
+      "revenue-blocker"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:11",
+      "src/components/Hero.tsx:12"
+    ],
+    "body": "### Problem Summary (CHG-01 · P0 (Ship Today) · PXL 100/100)\n\n**Severity:** `CRITICAL` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** CTA \"Get Started\" points to https://pulseflow.example/start-trial (HTTP 404)\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:11` — `Get Started`\n- `src/components/Hero.tsx:12` — `Learn More`\n\n### Recommended Fix\nPoint \"Get Started\" directly to a live 200 OK signup/checkout route (or restore https://pulseflow.example/start-trial).\n\n### QA Acceptance Criteria\n- [ ] HTTP HEAD/GET on https://pulseflow.example/start-trial returns 200 OK with zero 404/5xx error.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-02",
+    "title": "[P0] Replace generic high-friction CTAs with value-first micro-commitments",
+    "priority": "P0",
+    "pxlScore": 100,
+    "severity": "high",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P0",
+      "cro",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:11",
+      "src/components/Hero.tsx:12"
+    ],
+    "body": "### Problem Summary (CHG-02 · P0 (Ship Today) · PXL 100/100)\n\n**Severity:** `HIGH` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** \"Get Started\", \"Learn More\", \"Sign Up\", \"Submit\"\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:11` — `Get Started`\n- `src/components/Hero.tsx:12` — `Learn More`\n\n### Recommended Fix\nReplace generic buttons (\"Submit\", \"Learn More\", \"Sign Up\") with specific outcome CTAs + reassurance microcopy (e.g., \"Start Free 14-Day Audit — No Credit Card\").\n\n### QA Acceptance Criteria\n- [ ] Zero generic primary CTAs (\"Submit\", \"Learn More\", \"Click Here\") remain in hero or forms.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-03",
+    "title": "[P0] Add responsive <meta name=\"viewport\"> tag for mobile conversion parity",
+    "priority": "P0",
+    "pxlScore": 80,
+    "severity": "critical",
+    "pillar": "perf_mobile",
+    "labels": [
+      "priority:P0",
+      "performance",
+      "growth-diff-engine",
+      "revenue-blocker"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-03 · P0 (Ship Today) · PXL 80/100)\n\n**Severity:** `CRITICAL` | **Pillar:** `perf_mobile`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> missing on https://pulseflow.example/\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nInsert <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"> inside <head> across all layout templates.\n\n### QA Acceptance Criteria\n- [ ] Every HTML page serves <meta name=\"viewport\" content=\"width=device-width, initial-scale=1\">.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-04",
+    "title": "[P0] Add explicit risk-reversal guarantee & click-trigger reassurance near CTAs",
+    "priority": "P0",
+    "pxlScore": 75,
+    "severity": "high",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P0",
+      "cro",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/pricing.html",
+    "localFiles": [
+      "src/components/PricingSection.tsx:5"
+    ],
+    "body": "### Problem Summary (CHG-04 · P0 (Ship Today) · PXL 75/100)\n\n**Severity:** `HIGH` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/pricing.html\n- **Evidence Quote:** 0 money-back guarantees, SLA commitments, or \"no credit card required\" reassurances detected.\n- **Competitor Benchmark:** rivalpulse.example Transparent Pricing: Yes | Guarantees: 0\n\n### Local Code Target (`file:line`)\n- `src/components/PricingSection.tsx:5` — `PricingSection.tsx`\n\n### Recommended Fix\nPlace a verifiable guarantee (e.g., \"14-day free trial • Cancel in 1 click • 30-day money-back guarantee\") directly under primary CTAs and pricing cards.\n\n### QA Acceptance Criteria\n- [ ] Explicit risk-reversal copy appears adjacent to hero CTA and pricing tiers.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-05",
+    "title": "[P0] Eliminate 26 AI-slop / corporate clichés hurting buyer trust",
+    "priority": "P0",
+    "pxlScore": 75,
+    "severity": "critical",
+    "pillar": "copy",
+    "labels": [
+      "priority:P0",
+      "copywriting",
+      "growth-diff-engine",
+      "revenue-blocker"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-05 · P0 (Ship Today) · PXL 75/100)\n\n**Severity:** `CRITICAL` | **Pillar:** `copy`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** \"at the end of the day\", \"data-driven insights\", \"all-in-one solution\", \"comprehensive suite\", \"actionable insights\"\n- **Competitor Benchmark:** rivalpulse.example Copy 68/100 (you:we 1.71:1)\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:6` — `Unleash Seamless Next-Level Synergy to Revolutionize Your Revenue`\n\n### Recommended Fix\nRewrite hero & feature copy using concrete operational outcomes and mechanism proof; strip: at the end of the day, data-driven insights, all-in-one solution, comprehensive suite, actionable insights, state-of-the-art.\n\n### QA Acceptance Criteria\n- [ ] Zero banned AI-slop clichés detected by cro-lint.mjs / copy-quality-auditor.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-06",
+    "title": "[P0] Flip vendor-centric copy (\"we/our\" dominates; you:we 0.3:1)",
+    "priority": "P0",
+    "pxlScore": 75,
+    "severity": "high",
+    "pillar": "copy",
+    "labels": [
+      "priority:P0",
+      "copywriting",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-06 · P0 (Ship Today) · PXL 75/100)\n\n**Severity:** `HIGH` | **Pillar:** `copy`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** you/your: 3 vs. we/our: 10 (target >= 2.0:1)\n- **Competitor Benchmark:** rivalpulse.example Copy 68/100 (you:we 1.71:1)\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:6` — `Unleash Seamless Next-Level Synergy to Revolutionize Your Revenue`\n\n### Recommended Fix\nLead sentences with the buyer’s job-to-be-done (\"you/your\") rather than vendor self-description (\"we/our\").\n\n### QA Acceptance Criteria\n- [ ] Customer-to-brand pronoun ratio >= 2.0:1 across landing pages.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-07",
+    "title": "[P0] Replace vague intensifiers with specific benchmarks & [INSERT: verified proof] slots",
+    "priority": "P0",
+    "pxlScore": 75,
+    "severity": "high",
+    "pillar": "copy",
+    "labels": [
+      "priority:P0",
+      "copywriting",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/PricingSection.tsx:5"
+    ],
+    "body": "### Problem Summary (CHG-07 · P0 (Ship Today) · PXL 75/100)\n\n**Severity:** `HIGH` | **Pillar:** `copy`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 4 concrete proof signals vs. 7 vague intensifiers\n- **Competitor Benchmark:** rivalpulse.example Copy 68/100 (you:we 1.71:1)\n\n### Local Code Target (`file:line`)\n- `src/components/PricingSection.tsx:5` — `PricingSection.tsx`\n\n### Recommended Fix\nSwap vague modifiers (\"fast\", \"powerful\", \"simple\") with exact milliseconds, step counts, pricing dollars, or [INSERT: verified metric] placeholders.\n\n### QA Acceptance Criteria\n- [ ] Specificity & Proof subscore >= 16/20 with <= 1 vague intensifier.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-08",
+    "title": "[P0] Install core conversion analytics (GA4 / PostHog / Plausible + GTM)",
+    "priority": "P0",
+    "pxlScore": 65,
+    "severity": "critical",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P0",
+      "a11y-tracking",
+      "growth-diff-engine",
+      "revenue-blocker"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-08 · P0 (Ship Today) · PXL 65/100)\n\n**Severity:** `CRITICAL` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 0 web analytics or session-replay scripts detected across scanned pages.\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nDeploy GA4 or PostHog + conversion event triggers on CTA clicks, pricing views, and form submissions.\n\n### QA Acceptance Criteria\n- [ ] Analytics tag initializes cleanly with verified pageview and conversion events.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-09",
+    "title": "[P0] Cut high-friction lead form (7 fields, Index 100/100)",
+    "priority": "P0",
+    "pxlScore": 55,
+    "severity": "critical",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P0",
+      "cro",
+      "growth-diff-engine",
+      "revenue-blocker"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/LeadForm.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-09 · P0 (Ship Today) · PXL 55/100)\n\n**Severity:** `CRITICAL` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Form on https://pulseflow.example/ has 7 visible fields, asks phone number, asks company/team size; submit: \"Submit\"\n- **Competitor Benchmark:** rivalpulse.example Form Friction 24/100\n\n### Local Code Target (`file:line`)\n- `src/components/LeadForm.tsx:6` — `<form action=\"/contact\" method=\"post\">`\n\n### Recommended Fix\nReduce initial signup/lead capture to <= 2 fields (e.g., Work Email + Optional Name), remove mandatory phone gates, and defer enrichment to post-signup onboarding.\n\n### QA Acceptance Criteria\n- [ ] Form Friction Index drops below 30/100 with <= 3 visible fields and zero mandatory phone input.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-10",
+    "title": "[P1] Fix 7 unlabeled form input(s) blocking screen-reader conversions",
+    "priority": "P1",
+    "pxlScore": 65,
+    "severity": "high",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P1",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/LeadForm.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-10 · P1 (This Week) · PXL 65/100)\n\n**Severity:** `HIGH` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Missing <label>/aria-label on: \"full_name\", \"work_email\", \"phone\", \"company\"\n- **Competitor Benchmark:** rivalpulse.example Form Friction 24/100\n\n### Local Code Target (`file:line`)\n- `src/components/LeadForm.tsx:6` — `<form action=\"/contact\" method=\"post\">`\n\n### Recommended Fix\nAssociate explicit <label for=\"...\"> elements (or aria-label attributes) with every visible <input>, <select>, and <textarea>.\n\n### QA Acceptance Criteria\n- [ ] 0 form controls lack associated <label> or aria-label.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-11",
+    "title": "[P1] Publish transparent anchor pricing tiers to remove evaluation friction",
+    "priority": "P1",
+    "pxlScore": 55,
+    "severity": "high",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P1",
+      "cro",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/pricing.html",
+    "localFiles": [
+      "src/components/PricingSection.tsx:5"
+    ],
+    "body": "### Problem Summary (CHG-11 · P1 (This Week) · PXL 55/100)\n\n**Severity:** `HIGH` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/pricing.html\n- **Evidence Quote:** Pricing gated behind \"Contact Sales / Request Demo\" with zero numeric tiers found.\n- **Competitor Benchmark:** rivalpulse.example Transparent Pricing: Yes | Guarantees: 0\n\n### Local Code Target (`file:line`)\n- `src/components/PricingSection.tsx:5` — `PricingSection.tsx`\n\n### Recommended Fix\nExpose clear tier names, numeric monthly/annual pricing, and an explicit recommended middle anchor tier.\n\n### QA Acceptance Criteria\n- [ ] Pricing page or section displays concrete numeric tier pricing and billing cadence.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-12",
+    "title": "[P1] Lower reading complexity from FK Grade 11 to <= 10.5",
+    "priority": "P1",
+    "pxlScore": 55,
+    "severity": "medium",
+    "pillar": "copy",
+    "labels": [
+      "priority:P1",
+      "copywriting",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-12 · P1 (This Week) · PXL 55/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `copy`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Flesch-Kincaid Grade 11 (target 7–10.5 for B2B / SaaS); avg sentence 13.1 words.\n- **Competitor Benchmark:** rivalpulse.example Copy 68/100 (you:we 1.71:1)\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:6` — `Unleash Seamless Next-Level Synergy to Revolutionize Your Revenue`\n\n### Recommended Fix\nBreak dense sentences under 18 words and replace multi-syllable jargon with plain buyer phrasing.\n\n### QA Acceptance Criteria\n- [ ] Flesch-Kincaid Grade <= 10.5.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-13",
+    "title": "[P1] Defer 1 render-blocking <script> tag(s) in <head>",
+    "priority": "P1",
+    "pxlScore": 55,
+    "severity": "high",
+    "pillar": "perf_mobile",
+    "labels": [
+      "priority:P1",
+      "performance",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-13 · P1 (This Week) · PXL 55/100)\n\n**Severity:** `HIGH` | **Pillar:** `perf_mobile`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** <script src=\"/assets/bundle.js\">\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nAdd `defer` or `async` (or `type=\"module\"`) to non-critical scripts inside <head> so First Contentful Paint is unblocked.\n\n### QA Acceptance Criteria\n- [ ] Zero synchronous render-blocking <script src> tags inside <head>.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-14",
+    "title": "[P1] Deploy /llms.txt for AI-Search (ChatGPT / Perplexity / Gemini) discovery",
+    "priority": "P1",
+    "pxlScore": 40,
+    "severity": "high",
+    "pillar": "seo_geo",
+    "labels": [
+      "priority:P1",
+      "seo-geo",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/llms.txt",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-14 · P1 (This Week) · PXL 40/100)\n\n**Severity:** `HIGH` | **Pillar:** `seo_geo`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/llms.txt\n- **Evidence Quote:** https://pulseflow.example/llms.txt returned HTTP 404 or HTML fallback\n- **Competitor Benchmark:** rivalpulse.example llms.txt: Yes | Schemas: 3\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nPublish the auto-generated `generated-fixes/llms.txt` at your domain root summarizing pricing, core product capabilities, and key pages.\n\n### QA Acceptance Criteria\n- [ ] GET /llms.txt returns HTTP 200 OK with text/plain or text/markdown content.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-15",
+    "title": "[P1] Add rich JSON-LD @graph structured data (Organization, WebSite, Product/FAQ)",
+    "priority": "P1",
+    "pxlScore": 40,
+    "severity": "high",
+    "pillar": "seo_geo",
+    "labels": [
+      "priority:P1",
+      "seo-geo",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-15 · P1 (This Week) · PXL 40/100)\n\n**Severity:** `HIGH` | **Pillar:** `seo_geo`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 0 <script type=\"application/ld+json\"> schemas detected across scanned pages.\n- **Competitor Benchmark:** rivalpulse.example llms.txt: Yes | Schemas: 3\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nEmbed the auto-generated `generated-fixes/schema-patch.jsonld` block inside <head> with valid JSON-LD @graph entities.\n\n### QA Acceptance Criteria\n- [ ] JSON.parse succeeds on <script type=\"application/ld+json\"> with >= 2 @graph entity types.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-16",
+    "title": "[P2] Deploy paid retargeting pixel(s) for high-intent pricing/funnel visitor recovery",
+    "priority": "P2",
+    "pxlScore": 40,
+    "severity": "medium",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P2",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-16 · P2 (This Sprint) · PXL 40/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 0 ad pixels detected (Meta Pixel, Google Ads AW-, LinkedIn Insight, TikTok, Bing UET).\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nInstall your active ad channel pixel(s) behind consent management so pricing-page abandoners can be retargeted.\n\n### QA Acceptance Criteria\n- [ ] Relevant ad channel tag(s) fire on pricing and signup pages after consent.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-17",
+    "title": "[P2] Close MarTech attribution & growth stack gap vs. rivalpulse.example",
+    "priority": "P2",
+    "pxlScore": 40,
+    "severity": "medium",
+    "pillar": "competitive",
+    "labels": [
+      "priority:P2",
+      "competitive-diff",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-17 · P2 (This Sprint) · PXL 40/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `competitive`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Rival(s) run Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram), LinkedIn Insight Tag, HubSpot Marketing/CRM while missing on your site.\n- **Competitor Benchmark:** Rival(s) run Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram), LinkedIn Insight Tag, HubSpot Marketing/CRM while missing on your site.\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nEvaluate and deploy missing high-leverage instrumentation (Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram)) aligned with your active channels.\n\n### QA Acceptance Criteria\n- [ ] Core analytics, retargeting pixel(s), and experimentation scripts match or surpass rival visibility.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-18",
+    "title": "[P2] Fix missing/truncated Title, Meta Description, Canonical & OpenGraph tags",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "seo_geo",
+    "labels": [
+      "priority:P2",
+      "seo-geo",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:3"
+    ],
+    "body": "### Problem Summary (CHG-18 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `seo_geo`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** <title> is 9 chars (target 30–60) | meta description is 0 chars (target 120–160) | missing <link rel=\"canonical\"> | incomplete OpenGraph tags | incomplete Twitter Card tags\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:3` — `PulseFlow`\n\n### Recommended Fix\nApply `generated-fixes/meta-tags-patch.html` inside <head> to enforce 30–60 char title, 120–160 char description, canonical, OG, and Twitter meta tags.\n\n### QA Acceptance Criteria\n- [ ] Title 30–60 chars, meta description 120–160 chars, canonical, OG, and Twitter tags all present.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-19",
+    "title": "[P2] Add descriptive alt text to 3 image(s) (coverage 50%)",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "seo_geo",
+    "labels": [
+      "priority:P2",
+      "seo-geo",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [],
+    "body": "### Problem Summary (CHG-19 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `seo_geo`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 3 <img> element(s) missing non-empty alt attributes.\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Recommended Fix\nAdd concise, descriptive `alt=\"...\"` attributes on product screenshots/illustrations and `alt=\"\"` only for purely decorative icons.\n\n### QA Acceptance Criteria\n- [ ] 100% of content images include meaningful alt attributes.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-20",
+    "title": "[P2] Publish missing crawl directives (sitemap.xml)",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "low",
+    "pillar": "seo_geo",
+    "labels": [
+      "priority:P2",
+      "seo-geo",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/sitemap.xml",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-20 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `LOW` | **Pillar:** `seo_geo`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/sitemap.xml\n- **Evidence Quote:** robots.txt: present | sitemap.xml: missing\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nServe valid /robots.txt referencing Sitemap URL and valid XML /sitemap.xml indexing all public funnel pages.\n\n### QA Acceptance Criteria\n- [ ] Both /robots.txt and /sitemap.xml return HTTP 200 OK.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-21",
+    "title": "[P2] Add explicit width/height (3 img) & loading=\"lazy\" (2 below-fold img)",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "perf_mobile",
+    "labels": [
+      "priority:P2",
+      "performance",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [],
+    "body": "### Problem Summary (CHG-21 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `perf_mobile`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 3 image(s) missing width/height (CLS risk); 2 below-fold image(s) missing loading=\"lazy\"\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Recommended Fix\nSet explicit width/height attributes on all <img> tags to prevent layout shift and add loading=\"lazy\" decoding=\"async\" to below-the-fold images.\n\n### QA Acceptance Criteria\n- [ ] Every <img> declares width/height and below-fold images declare loading=\"lazy\".\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-22",
+    "title": "[P2] Harden 4 missing HTTP security response headers",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "perf_mobile",
+    "labels": [
+      "priority:P2",
+      "performance",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-22 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `perf_mobile`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Missing: Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Frame-Options, X-Content-Type-Options\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nConfigure CDN/reverse-proxy response headers for HSTS, Content-Security-Policy, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff.\n\n### QA Acceptance Criteria\n- [ ] All 4 core HTTP security headers present on document responses.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-23",
+    "title": "[P2] Add lang=\"en\" attribute to root <html> element (WCAG 3.1.1)",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P2",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:1"
+    ],
+    "body": "### Problem Summary (CHG-23 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** <html> tag lacks valid lang attribute on https://pulseflow.example/\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:1` — `<html>`\n\n### Recommended Fix\nSet <html lang=\"en\"> (or your primary locale code) on root document element.\n\n### QA Acceptance Criteria\n- [ ] Every HTML page defines non-empty <html lang=\"...\">.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-24",
+    "title": "[P2] Resolve WCAG button accessibility / skipped heading levels",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "medium",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P2",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:12",
+      "src/components/Hero.tsx:11"
+    ],
+    "body": "### Problem Summary (CHG-24 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Empty buttons/links: 0 | Heading skips: H1 -> H4\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:12` — `Learn More`\n- `src/components/Hero.tsx:11` — `Get Started`\n\n### Recommended Fix\nAdd visible text or aria-label on icon buttons/links and keep heading order strictly sequential (H1 -> H2 -> H3).\n\n### QA Acceptance Criteria\n- [ ] 0 empty buttons/links and 0 skipped heading levels.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-25",
+    "title": "[P2] Add hidden UTM/click-ID fields to lead forms to prevent dark-funnel attribution loss",
+    "priority": "P2",
+    "pxlScore": 20,
+    "severity": "high",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P2",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/LeadForm.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-25 · P2 (This Sprint) · PXL 20/100)\n\n**Severity:** `HIGH` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 1 form(s) scanned with 0 hidden utm_source/utm_medium/utm_campaign/gclid/fbclid capture fields.\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `src/components/LeadForm.tsx:6` — `<form action=\"/contact\" method=\"post\">`\n\n### Recommended Fix\nInject hidden inputs (utm_source, utm_medium, utm_campaign, gclid, fbclid) populated from URL query params/cookies.\n\n### QA Acceptance Criteria\n- [ ] Lead form includes hidden UTM attribution inputs populated on page load.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-26",
+    "title": "[P3] Add lightweight feature-flag / A/B testing tooling for PXL roadmap execution",
+    "priority": "P3",
+    "pxlScore": 30,
+    "severity": "low",
+    "pillar": "a11y_tracking",
+    "labels": [
+      "priority:P3",
+      "a11y-tracking",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "index.html:2"
+    ],
+    "body": "### Problem Summary (CHG-26 · P3 (30-Day A/B Test) · PXL 30/100)\n\n**Severity:** `LOW` | **Pillar:** `a11y_tracking`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** 0 A/B testing tools detected (Optimizely, VWO, Statsig, LaunchDarkly).\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `index.html:2` — `<head>`\n\n### Recommended Fix\nConnect Statsig, PostHog Experiments, or VWO before launching the 30-day PXL A/B test sprint.\n\n### QA Acceptance Criteria\n- [ ] Experiment assignment SDK active on hero & pricing routes.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  },
+  {
+    "ticketId": "CHG-27",
+    "title": "[P3] Add attributed customer proof & verified outcome metrics near key CTAs",
+    "priority": "P3",
+    "pxlScore": 25,
+    "severity": "medium",
+    "pillar": "conversion",
+    "labels": [
+      "priority:P3",
+      "cro",
+      "growth-diff-engine"
+    ],
+    "affectedUrl": "https://pulseflow.example/",
+    "localFiles": [
+      "src/components/Hero.tsx:6"
+    ],
+    "body": "### Problem Summary (CHG-27 · P3 (30-Day A/B Test) · PXL 25/100)\n\n**Severity:** `MEDIUM` | **Pillar:** `conversion`\n\n### Observed Evidence\n- **Affected URL:** https://pulseflow.example/\n- **Evidence Quote:** Found 0 logos, 0 testimonials, 0 numeric claims, 0 certifications.\n- **Competitor Benchmark:** rivalpulse.example Conv 72/100 | SEO/GEO 80/100\n\n### Local Code Target (`file:line`)\n- `src/components/Hero.tsx:6` — `Unleash Seamless Next-Level Synergy to Revolutionize Your Revenue`\n\n### Recommended Fix\nInsert real customer quote(s) with full name/role and verifiable outcome stats using [INSERT: verified customer metric + attribution] slots—never invent stats.\n\n### QA Acceptance Criteria\n- [ ] At least 1 attributed testimonial and 1 quantified customer proof metric appear on the page.\n- [ ] Re-run `node bin/cli.mjs verify --before baseline.json --after post-fix.json` with zero regressions."
+  }
+]

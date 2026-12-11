@@ -1,0 +1,151 @@
+{
+  "schemaVersion": "1.0.0",
+  "meta": {
+    "entryUrl": "https://rivalpulse.example/",
+    "origin": "https://rivalpulse.example",
+    "domain": "rivalpulse.example",
+    "crawledAt": "2026-12-10T10:00:00.000Z",
+    "pagesCrawled": 4,
+    "pagesSucceeded": 4,
+    "pagesFailed": 0,
+    "avgTtfbMs": 280,
+    "bucketsVisited": ["homepage", "pricing", "product_features", "social_proof"],
+    "missingCriticalBuckets": ["comparison", "faq_objections"]
+  },
+  "scores": {
+    "copyStrengthScore": 68,
+    "conversionArchitectureScore": 72,
+    "seoGeoReadinessScore": 80,
+    "vulnerabilityScore": 31
+  },
+  "positioning": {
+    "homepageUrl": "https://rivalpulse.example/",
+    "pageTitle": "RivalPulse — Automated B2B Conversion Telemetry",
+    "heroH1": "Spot Funnel Drop-Offs Across Your Checkout Pages",
+    "heroSubheadline": "Connect your storefront in 3 minutes and replay real user friction sessions without engineering sprints.",
+    "heroPrimaryCta": "Start 14-Day Free Trial",
+    "marketSophistication": {
+      "level": 3,
+      "label": "Stage 3 — Mechanism Differentiation"
+    }
+  },
+  "copyIntelligence": {
+    "totalWords": 520,
+    "avgFleschKincaid": 8.6,
+    "youCount": 24,
+    "weCount": 14,
+    "youWeRatio": 1.71,
+    "slopHitCount": 2,
+    "slopDensityPer1kWords": 3.85,
+    "topSlopPhrases": [
+      { "phrase": "actionable insights", "count": 1 },
+      { "phrase": "streamline", "count": 1 }
+    ],
+    "faqCount": 2,
+    "faqs": [
+      {
+        "question": "How long does RivalPulse installation take?",
+        "answer": "Copy one lightweight snippet into your site header in under 3 minutes."
+      }
+    ],
+    "keyBullets": [
+      "Identify checkout drop-offs automatically across every mobile device.",
+      "Zero manual event tagging required during setup."
+    ],
+    "corpusText": "Spot Funnel Drop-Offs Across Your Checkout Pages. Connect your storefront in 3 minutes and replay real user friction sessions without engineering sprints. Identify checkout drop-offs automatically across every mobile device. Zero manual event tagging required during setup."
+  },
+  "conversionIntelligence": {
+    "ctaCount": 4,
+    "lowFrictionCtaCount": 3,
+    "highFrictionCtaCount": 1,
+    "avgFormFrictionIndex": 24,
+    "maxFormFrictionIndex": 24,
+    "forms": [
+      {
+        "visibleFieldCount": 2,
+        "asksPhone": false,
+        "asksCompany": false,
+        "formFrictionIndex": 24,
+        "submitText": "Start 14-Day Free Trial"
+      }
+    ]
+  },
+  "pricingIntelligence": {
+    "hasTransparentPricing": true,
+    "isDemoGated": false,
+    "currenciesFound": ["USD"],
+    "minPrice": 79,
+    "maxPrice": 249,
+    "billingCadences": ["monthly", "annual"],
+    "tiers": [
+      { "name": "Starter", "amount": 79, "currency": "USD", "cadence": "mo" },
+      { "name": "Growth", "amount": 249, "currency": "USD", "cadence": "mo" }
+    ],
+    "annualDiscounts": [{ "text": "Save 15% annual", "discountPercent": 15 }],
+    "trials": ["14-day free trial"],
+    "guarantees": []
+  },
+  "socialProofIntelligence": {
+    "customerLogos": ["ApexFlow", "MetricLab", "CloudCart"],
+    "testimonials": [
+      {
+        "quote": "RivalPulse surfaced a mobile safari bug that recovered 18% of checkout sessions.",
+        "attribution": "Jordan Reyes, Head of Product"
+      }
+    ],
+    "numericMetrics": [{ "metric": "900+ SaaS teams", "snippet": "Used by 900+ SaaS teams globally." }],
+    "reviewPlatforms": [{ "platform": "G2", "rating": "4.6/5" }],
+    "certifications": []
+  },
+  "martechIntelligence": {
+    "totalDetected": 5,
+    "detected": [
+      { "id": "ga4", "name": "Google Analytics 4 (GA4)", "category": "Analytics & Session Replay" },
+      { "id": "gtm", "name": "Google Tag Manager (GTM)", "category": "Analytics & Session Replay" },
+      { "id": "meta-pixel", "name": "Meta Pixel (Facebook/Instagram)", "category": "Paid Ad Pixels" },
+      { "id": "linkedin-insight", "name": "LinkedIn Insight Tag", "category": "Paid Ad Pixels" },
+      { "id": "hubspot", "name": "HubSpot Marketing/CRM", "category": "CRM, Email & Lifecycle" }
+    ],
+    "byCategory": {
+      "Paid Ad Pixels": [
+        { "id": "meta-pixel", "name": "Meta Pixel (Facebook/Instagram)" },
+        { "id": "linkedin-insight", "name": "LinkedIn Insight Tag" }
+      ],
+      "Analytics & Session Replay": [
+        { "id": "ga4", "name": "Google Analytics 4 (GA4)" },
+        { "id": "gtm", "name": "Google Tag Manager (GTM)" }
+      ],
+      "CRM, Email & Lifecycle": [
+        { "id": "hubspot", "name": "HubSpot Marketing/CRM" }
+      ],
+      "A/B Testing & Personalization": []
+    }
+  },
+  "seoGeoIntelligence": {
+    "seoGeoReadinessScore": 80,
+    "llmsTxtPresent": true,
+    "sitemapPresent": true,
+    "robotsPresent": true,
+    "jsonLdEntityTypes": ["Organization", "WebSite", "SoftwareApplication"]
+  },
+  "exploitableWeaknesses": [
+    {
+      "id": "missing-risk-reversal",
+      "severity": "high",
+      "category": "Pricing & Risk Reversal",
+      "finding": "Zero money-back guarantee published on RivalPulse pricing pages.",
+      "evidenceSnippet": "0 guarantee/refund clauses extracted across pricing copy",
+      "sourceUrl": "https://rivalpulse.example/pricing",
+      "counterPlay": "Lead with a prominent 30-day unconditional money-back guarantee."
+    },
+    {
+      "id": "no-ab-testing-stack",
+      "severity": "medium",
+      "category": "MarTech & Experimentation",
+      "finding": "No client-side A/B testing scripts detected on RivalPulse.",
+      "evidenceSnippet": "0 A/B testing tools detected",
+      "sourceUrl": "https://rivalpulse.example/",
+      "counterPlay": "Execute rapid PXL experiments to out-iterate RivalPulse."
+    }
+  ]
+}

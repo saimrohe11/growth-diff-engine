@@ -1,0 +1,46 @@
+{
+  "name": "growth-diff-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Own-Site 6-Pillar Auditor, Competitor-X-Ray Diff Engine, Auto-Patch Generator, Interactive Dark-Mode HTML Dashboard, PXL A/B Roadmap & Before/After Delta Verifier for Claude Code, Google Antigravity, Cursor, Windsurf, and OpenAI Codex.",
+  "type": "module",
+  "main": "./src/fusion/change-plan-synthesizer.mjs",
+  "bin": {
+    "growth-diff-engine": "./bin/cli.mjs"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "validate": "node scripts/validate-skill.mjs",
+    "sync": "node scripts/sync-adapters.mjs",
+    "audit": "node bin/cli.mjs audit",
+    "diff": "node bin/cli.mjs diff",
+    "verify": "node bin/cli.mjs verify",
+    "issues": "node bin/cli.mjs issues"
+  },
+  "keywords": [
+    "growth-engineering",
+    "cro",
+    "seo-geo",
+    "llms-txt",
+    "json-ld",
+    "competitor-diff",
+    "ab-testing",
+    "accessibility",
+    "claude-code",
+    "antigravity",
+    "cursor",
+    "codex"
+  ],
+  "author": "saimrohe11",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/saimrohe11/growth-diff-engine.git"
+  },
+  "homepage": "https://github.com/saimrohe11/growth-diff-engine#readme",
+  "bugs": {
+    "url": "https://github.com/saimrohe11/growth-diff-engine/issues"
+  }
+}

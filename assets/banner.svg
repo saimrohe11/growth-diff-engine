@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="300" viewBox="0 0 1200 300" role="img" aria-label="Growth Diff Engine — Own-Site Audit, Competitive Diff, and Auto-Patch">
+  <defs>
+    <linearGradient id="bg-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#09090B" />
+      <stop offset="55%" stop-color="#111115" />
+      <stop offset="100%" stop-color="#09090B" />
+    </linearGradient>
+    <radialGradient id="crimson-glow" cx="74%" cy="44%" r="55%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.28" />
+      <stop offset="48%" stop-color="#991B1B" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="secondary-glow" cx="16%" cy="82%" r="45%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0.14" />
+      <stop offset="100%" stop-color="#09090B" stop-opacity="0" />
+    </radialGradient>
+    <pattern id="arch-grid" width="32" height="32" patternUnits="userSpaceOnUse">
+      <path d="M 32 0 L 0 0 0 32" fill="none" stroke="#27272A" stroke-width="0.8" stroke-opacity="0.55" />
+    </pattern>
+    <linearGradient id="accent-line" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#DC2626" stop-opacity="0" />
+      <stop offset="25%" stop-color="#DC2626" stop-opacity="0.9" />
+      <stop offset="75%" stop-color="#EF4444" stop-opacity="0.9" />
+      <stop offset="100%" stop-color="#DC2626" stop-opacity="0" />
+    </linearGradient>
+  </defs>
+
+  <!-- Obsidian Base & Grid -->
+  <rect width="1200" height="300" fill="url(#bg-grad)" rx="12" />
+  <rect width="1200" height="300" fill="url(#arch-grid)" rx="12" />
+  <rect width="1200" height="300" fill="url(#crimson-glow)" rx="12" />
+  <rect width="1200" height="300" fill="url(#secondary-glow)" rx="12" />
+
+  <!-- Outer Precision Border -->
+  <rect x="1" y="1" width="1198" height="298" fill="none" stroke="#27272A" stroke-width="1.5" rx="12" />
+  <rect x="0" y="0" width="1200" height="2" fill="url(#accent-line)" />
+
+  <!-- Right-side Before/After Diff & Gauge Graphic -->
+  <g transform="translate(992, 138)">
+    <circle cx="0" cy="0" r="82" fill="#111115" fill-opacity="0.7" stroke="#27272A" stroke-width="1.4" />
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#27272A" stroke-width="8" />
+    <circle cx="0" cy="0" r="64" fill="none" stroke="#EF4444" stroke-width="8" stroke-linecap="round"
+      stroke-dasharray="320 402" transform="rotate(-90)" />
+    <text x="0" y="-4" text-anchor="middle" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, sans-serif" font-size="28" font-weight="800" fill="#FAFAFA">+66</text>
+    <text x="0" y="18" text-anchor="middle" font-family="ui-monospace, SFMono-Regular, Menlo, monospace" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#EF4444">DELTA LIFT</text>
+    <!-- Mini diff indicators -->
+    <rect x="-48" y="34" width="42" height="6" rx="3" fill="#3F3F46" />
+    <rect x="6" y="34" width="42" height="6" rx="3" fill="#10B981" />
+  </g>
+
+  <!-- Status Pill -->
+  <g transform="translate(64, 46)">
+    <rect x="0" y="0" width="458" height="28" rx="14" fill="#18181B" stroke="#DC2626" stroke-opacity="0.65" stroke-width="1" />
+    <circle cx="18" cy="14" r="4.5" fill="#EF4444" />
+    <text x="32" y="18.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12" font-weight="600" letter-spacing="1.4" fill="#F4F4F5">
+      OWN-SITE AUDIT // COMPETITIVE DIFF // AUTO-PATCH
+    </text>
+  </g>
+
+  <!-- Main Hero Title -->
+  <text x="64" y="146" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="56" font-weight="800" letter-spacing="-1.5" fill="#FAFAFA">
+    GROWTH DIFF <tspan fill="#EF4444">ENGINE</tspan>
+  </text>
+
+  <!-- Subtitle -->
+  <text x="66" y="190" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', Inter, Roboto, sans-serif" font-size="18.5" font-weight="400" fill="#A1A1AA">
+    Audit your site against competitor X-Ray + CRO standards &amp; ship verified final changes
+  </text>
+
+  <!-- Bottom Divider & Metadata Bar -->
+  <line x1="64" y1="234" x2="1136" y2="234" stroke="#27272A" stroke-width="1" />
+  <text x="64" y="264" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" letter-spacing="1.6" fill="#71717A">
+    6-PILLAR AUDIT  &#8226;  CODE PATCHES  &#8226;  HTML DASHBOARD  &#8226;  CLAUDE CODE  &#8226;  ANTIGRAVITY
+  </text>
+  <text x="1136" y="264" text-anchor="end" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" font-size="12.5" font-weight="600" letter-spacing="1" fill="#EF4444">
+    ZERO DEPENDENCIES // NODE 18+
+  </text>
+</svg>

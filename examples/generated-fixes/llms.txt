@@ -1,0 +1,14 @@
+# PulseFlow
+
+> [INSERT: 1-sentence concrete product summary explaining what you do, for whom, and primary measurable outcome]
+
+## Core Pages
+
+- [Homepage](https://pulseflow.example/)
+- [Pricing](https://pulseflow.example/pricing.html)
+
+## Verified Facts & Support
+
+- Canonical Origin: https://pulseflow.example
+- Certifications Detected: [INSERT: SOC 2 / GDPR / ISO compliance status if applicable]
+- Support Contact: [INSERT: verified support email or documentation URL]

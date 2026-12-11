@@ -1,0 +1,1546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Growth Diff Engine — Final Changes Report (pulseflow.example)</title>
+  <style>
+    :root {
+      --bg: #09090B;
+      --card: #111114;
+      --surface: #18181B;
+      --border: #27272A;
+      --text: #FAFAFA;
+      --muted: #A1A1AA;
+      --crimson: #DC2626;
+      --crimson-bright: #EF4444;
+      --ok: #10B981;
+      --warn: #F59E0B;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Inter, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
+      padding: 28px 20px 64px;
+    }
+    .container { max-width: 1180px; margin: 0 auto; display: flex; flex-direction: column; gap: 22px; }
+    .hero-header {
+      background: linear-gradient(135deg, #111115 0%, #09090B 65%);
+      border: 1px solid var(--border);
+      border-top: 2px solid var(--crimson);
+      border-radius: 14px;
+      padding: 24px 28px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+    }
+    .eyebrow { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12px; letter-spacing: 1.4px; color: var(--crimson-bright); font-weight: 700; }
+    h1 { margin: 6px 0 8px; font-size: 28px; letter-spacing: -0.5px; }
+    h2 { margin: 0 0 10px; font-size: 19px; }
+    h3 { margin: 0 0 10px; font-size: 15px; }
+    .muted { color: var(--muted); }
+    .small { font-size: 13px; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; word-break: break-all; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 22px 24px; }
+    .subcard { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 16px; }
+    .grid-2 { display: grid; grid-template-columns: 200px 1fr; gap: 24px; align-items: center; }
+    .grid-2-asym { display: grid; grid-template-columns: 1.2fr 1fr; gap: 18px; align-items: start; margin-bottom: 16px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+    @media (max-width: 820px) { .grid-2, .grid-2-asym, .grid-3 { grid-template-columns: 1fr; } }
+    .pillar-row { margin-bottom: 12px; }
+    .pillar-row:last-child { margin-bottom: 0; }
+    .pillar-meta { display: flex; justify-content: space-between; font-size: 13.5px; margin-bottom: 5px; }
+    .bar-track { height: 9px; background: var(--surface); border-radius: 999px; overflow: hidden; border: 1px solid var(--border); }
+    .bar-fill { height: 100%; border-radius: 999px; }
+    .bar-ok { background: var(--ok); }
+    .bar-warn { background: var(--warn); }
+    .bar-bad { background: var(--crimson-bright); }
+    .bar-muted { background: #3F3F46; }
+    .kpi-strip { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; }
+    .pill { display: inline-block; padding: 3px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+    .pill-outline { border: 1px solid var(--border); color: var(--muted); background: var(--surface); }
+    .pill-win { background: rgba(16,185,129,0.16); color: #34D399; border: 1px solid rgba(16,185,129,0.4); }
+    .pill-tie { background: rgba(245,158,11,0.16); color: #FBBF24; border: 1px solid rgba(245,158,11,0.4); }
+    .pill-lose { background: rgba(239,68,68,0.16); color: #F87171; border: 1px solid rgba(239,68,68,0.4); }
+    .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+    .section-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; margin-bottom: 14px; }
+    .big-num { font-size: 24px; font-weight: 800; margin: 4px 0; }
+    .crimson-text { color: var(--crimson-bright); font-weight: 600; }
+    .formula { font-family: ui-monospace, monospace; font-size: 11px; color: var(--muted); margin-top: 8px; word-break: break-word; }
+    .disclaimer { font-size: 12px; color: var(--muted); margin: 12px 0 0; font-style: italic; }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 13px; }
+    th, td { text-align: left; padding: 10px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+    th { color: var(--muted); font-weight: 600; font-size: 12px; text-transform: uppercase; letter-spacing: 0.6px; }
+    .filter-bar { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; justify-content: space-between; margin-bottom: 16px; }
+    .filter-btns { display: flex; flex-wrap: wrap; gap: 6px; }
+    button.btn-filter {
+      background: var(--surface); color: var(--muted); border: 1px solid var(--border);
+      padding: 6px 12px; border-radius: 8px; font-size: 12.5px; font-weight: 600; cursor: pointer;
+    }
+    button.btn-filter.active { background: var(--crimson); color: #fff; border-color: var(--crimson); }
+    select, input[type="search"] {
+      background: var(--surface); color: var(--text); border: 1px solid var(--border);
+      padding: 7px 11px; border-radius: 8px; font-size: 13px;
+    }
+    .change-card { background: var(--surface); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; overflow: hidden; }
+    .change-card summary {
+      list-style: none; cursor: pointer; padding: 14px 16px;
+      display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;
+    }
+    .change-card summary::-webkit-details-marker { display: none; }
+    .chg-left { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .chg-right { display: flex; align-items: center; gap: 8px; }
+    .prio-badge { padding: 2px 8px; border-radius: 6px; font-size: 11.5px; font-weight: 800; }
+    .prio-p0 { background: rgba(220,38,38,0.22); color: #FCA5A5; border: 1px solid #DC2626; }
+    .prio-p1 { background: rgba(245,158,11,0.20); color: #FDE68A; border: 1px solid #D97706; }
+    .prio-p2 { background: rgba(59,130,246,0.20); color: #93C5FD; border: 1px solid #2563EB; }
+    .prio-p3 { background: rgba(161,161,170,0.16); color: #D4D4D8; border: 1px solid #52525B; }
+    .ticket-id { font-family: ui-monospace, monospace; font-size: 12px; color: var(--muted); }
+    .chg-title { font-weight: 700; font-size: 14.5px; }
+    .pxl-pill { font-family: ui-monospace, monospace; font-size: 12px; font-weight: 700; color: #FAFAFA; background: #27272A; padding: 3px 9px; border-radius: 6px; }
+    .chg-body { padding: 0 16px 16px; border-top: 1px solid var(--border); }
+    .kv-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 8px 16px; padding: 12px 0; font-size: 13px; }
+    .kv-label { color: var(--muted); font-weight: 600; }
+    .code-badge { font-family: ui-monospace, monospace; font-size: 12px; background: #09090B; border: 1px solid #3F3F46; padding: 2px 7px; border-radius: 5px; color: #F87171; }
+    .diff-box { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 8px 0 12px; }
+    @media (max-width: 720px) { .diff-box { grid-template-columns: 1fr; } }
+    .diff-before, .diff-after { padding: 12px; border-radius: 8px; font-size: 13px; }
+    .diff-before { background: rgba(220,38,38,0.08); border: 1px solid rgba(220,38,38,0.35); }
+    .diff-after { background: rgba(16,185,129,0.08); border: 1px solid rgba(16,185,129,0.35); }
+    .diff-before p, .diff-after p { margin: 6px 0 0; }
+    .diff-tag { font-family: ui-monospace, monospace; font-size: 11px; font-weight: 700; letter-spacing: 0.7px; }
+    .diff-before .diff-tag { color: #F87171; }
+    .diff-after .diff-tag { color: #34D399; }
+    .qa-line { font-size: 13px; background: #09090B; padding: 9px 12px; border-radius: 8px; border: 1px solid var(--border); }
+    .patch-tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; align-items: center; }
+    .code-panel { background: #09090B; border: 1px solid var(--border); border-radius: 10px; padding: 14px; overflow-x: auto; font-family: ui-monospace, monospace; font-size: 12.5px; color: #E4E4E7; max-height: 360px; white-space: pre-wrap; }
+    .btn-copy { margin-left: auto; background: var(--surface); color: var(--text); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 12.5px; font-weight: 600; }
+    .compact-list { margin: 0; padding-left: 18px; font-size: 13px; }
+    .compact-list li { margin-bottom: 8px; }
+    @media print {
+      body { background: #fff; color: #111; padding: 0; }
+      .card, .subcard, .hero-header, .change-card { background: #fff; border-color: #d4d4d8; color: #111; }
+      .filter-bar, .btn-copy { display: none; }
+      .muted, .kv-label { color: #52525b; }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header class="hero-header">
+      <div>
+        <div class="eyebrow">GROWTH DIFF ENGINE // FINAL CHANGES DASHBOARD</div>
+        <h1>pulseflow.example</h1>
+        <div class="muted small">Entry URL: <span class="mono">https://pulseflow.example/</span> · Mode: <strong>competitive_diff</strong> · Generated 2026-12-11T10:25:06.412Z</div>
+        <div class="kpi-strip">
+          <span class="pill prio-p0">P0 Ship Today: 9</span>
+          <span class="pill prio-p1">P1 This Week: 6</span>
+          <span class="pill prio-p2">P2 This Sprint: 10</span>
+          <span class="pill prio-p3">P3 A/B Tests: 2</span>
+        </div>
+      </div>
+      <div><svg width="156" height="156" viewBox="0 0 156 156" role="img" aria-label="Overall Growth Score 28 out of 100">
+    <circle cx="78" cy="78" r="58" fill="none" stroke="#27272A" stroke-width="12" />
+    <circle cx="78" cy="78" r="58" fill="none" stroke="#EF4444" stroke-width="12"
+      stroke-linecap="round" stroke-dasharray="364.42" stroke-dashoffset="262.39"
+      transform="rotate(-90 78 78)" />
+    <text x="78" y="75" text-anchor="middle" font-size="34" font-weight="800" fill="#FAFAFA">28</text>
+    <text x="78" y="96" text-anchor="middle" font-size="12" font-weight="600" fill="#A1A1AA">/ 100 · GRADE F</text>
+  </svg></div>
+    </header>
+
+    <section class="card">
+      <h2>6-Pillar Growth Scorecard</h2>
+      <div class="grid-2">
+        <div class="subcard">
+          <div class="muted small">Crawled Pages</div>
+          <div class="big-num">2 / 3</div>
+          <div class="muted small">Local Files Indexed: 4</div>
+          <div class="muted small">Total Findings: 27</div>
+        </div>
+        <div><div class="pillar-row">
+        <div class="pillar-meta"><span>Conversion Funnel &amp; Friction</span><strong>6.5 / 25 (26%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:26%"></div></div>
+      </div>
+<div class="pillar-row">
+        <div class="pillar-meta"><span>Copy Quality &amp; Anti-Slop</span><strong>9.8 / 25 (39%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:39%"></div></div>
+      </div>
+<div class="pillar-row">
+        <div class="pillar-meta"><span>Technical SEO &amp; GEO (AI Search)</span><strong>3.4 / 15 (23%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:23%"></div></div>
+      </div>
+<div class="pillar-row">
+        <div class="pillar-meta"><span>Performance, Mobile &amp; Security</span><strong>4.5 / 10 (45%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:45%"></div></div>
+      </div>
+<div class="pillar-row">
+        <div class="pillar-meta"><span>Accessibility (WCAG 2.1 AA) &amp; Attribution</span><strong>0.8 / 10 (8%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:8%"></div></div>
+      </div>
+<div class="pillar-row">
+        <div class="pillar-meta"><span>Competitive Positioning Delta</span><strong>2.8 / 15 (19%)</strong></div>
+        <div class="bar-track"><div class="bar-fill bar-bad" style="width:19%"></div></div>
+      </div></div>
+      </div>
+    </section>
+
+    <section class="card">
+        <div class="section-head">
+          <h2>Modeled Revenue Upside <span class="pill pill-outline">Modeled Estimates</span></h2>
+          <p class="muted">Inputs: 12,000 monthly visits · 1.6% baseline CVR · $110 AOV</p>
+        </div>
+        <div class="grid-3">
+          <div class="subcard">
+                <div class="muted small">Conservative (+8% rel. CVR)</div>
+                <div class="big-num">+$1,690<span class="small muted">/mo</span></div>
+                <div class="crimson-text small">+$20,275/yr · 1.73% CVR</div>
+                <div class="formula">(12,000 visits × (1.6% × 1.08) × $110) − $21,120</div>
+              </div>
+<div class="subcard">
+                <div class="muted small">Expected (+18% rel. CVR)</div>
+                <div class="big-num">+$3,802<span class="small muted">/mo</span></div>
+                <div class="crimson-text small">+$45,619/yr · 1.89% CVR</div>
+                <div class="formula">(12,000 visits × (1.6% × 1.18) × $110) − $21,120</div>
+              </div>
+<div class="subcard">
+                <div class="muted small">Aggressive (+30% rel. CVR)</div>
+                <div class="big-num">+$6,336<span class="small muted">/mo</span></div>
+                <div class="crimson-text small">+$76,032/yr · 2.08% CVR</div>
+                <div class="formula">(12,000 visits × (1.6% × 1.30) × $110) − $21,120</div>
+              </div>
+        </div>
+        <p class="disclaimer">Modeled Estimates only: directional revenue projections calculated from supplied traffic, baseline CVR, and AOV using CXL PXL relative lift scenarios (+8% / +18% / +30%). Not guaranteed outcomes.</p>
+      </section>
+    <section class="card">
+          <div class="section-head">
+            <h2>12-Dimension Competitive Matrix</h2>
+            <div class="pill-row">
+              <span class="pill pill-win">WIN 0</span>
+              <span class="pill pill-tie">TIE 1</span>
+              <span class="pill pill-lose">LOSE 11</span>
+            </div>
+          </div>
+          <div class="grid-2-asym">
+            <div><svg viewBox="0 0 460 198" width="100%" height="198" role="img" aria-label="Own Site vs Competitor Comparison Chart">
+    <g transform="translate(135, 8)">
+      <rect x="0" y="0" width="10" height="10" rx="2" fill="#EF4444" />
+      <text x="16" y="9" font-size="11" fill="#FAFAFA">Your Site (pulseflow.example)</text>
+      <rect x="160" y="0" width="10" height="10" rx="2" fill="#52525B" />
+      <text x="176" y="9" font-size="11" fill="#A1A1AA">rivalpulse.example</text>
+    </g>
+    <g transform="translate(0, 26)">
+        <text x="0" y="14" font-size="12" font-weight="600" fill="#E4E4E7">Copy Quality</text>
+        <rect x="135" y="2" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="2" width="101" height="11" rx="4" fill="#EF4444" />
+        <text x="404" y="12" font-size="11" font-weight="700" fill="#FAFAFA">39</text>
+        <rect x="135" y="18" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="18" width="177" height="11" rx="4" fill="#52525B" />
+        <text x="404" y="28" font-size="11" font-weight="600" fill="#A1A1AA">68</text>
+      </g>
+<g transform="translate(0, 80)">
+        <text x="0" y="14" font-size="12" font-weight="600" fill="#E4E4E7">Conversion Funnel</text>
+        <rect x="135" y="2" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="2" width="68" height="11" rx="4" fill="#EF4444" />
+        <text x="404" y="12" font-size="11" font-weight="700" fill="#FAFAFA">26</text>
+        <rect x="135" y="18" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="18" width="187" height="11" rx="4" fill="#52525B" />
+        <text x="404" y="28" font-size="11" font-weight="600" fill="#A1A1AA">72</text>
+      </g>
+<g transform="translate(0, 134)">
+        <text x="0" y="14" font-size="12" font-weight="600" fill="#E4E4E7">SEO &amp; GEO</text>
+        <rect x="135" y="2" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="2" width="60" height="11" rx="4" fill="#EF4444" />
+        <text x="404" y="12" font-size="11" font-weight="700" fill="#FAFAFA">23</text>
+        <rect x="135" y="18" width="260" height="11" rx="4" fill="#18181B" />
+        <rect x="135" y="18" width="208" height="11" rx="4" fill="#52525B" />
+        <text x="404" y="28" font-size="11" font-weight="600" fill="#A1A1AA">80</text>
+      </g>
+  </svg></div>
+            <div class="subcard">
+              <h3>Market White-Space</h3>
+              <ul class="compact-list"><li><strong>Unclaimed Risk-Reversal Guarantee:</strong> Launch a prominent 30-day unconditional guarantee + SLA to become the lowest-risk choice in the category.</li><li><strong>Experimentation Velocity Wedge:</strong> Execute the 30-day PXL A/B roadmap to compound conversion wins while rivals stay static.</li><li><strong>Visible Security &amp; Compliance Trust Anchor:</strong> Surface genuine security certifications and privacy terms directly beside signup forms and pricing cards.</li></ul>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr><th>Dimension</th><th>Your Site</th><th>Competitor Benchmark</th><th>Status</th><th>Action</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                      <td><strong>1. Hero Clarity &amp; Specificity</strong></td>
+                      <td>&quot;Unleash Seamless Next-Level Synergy to Revolutio&quot; (8w)</td>
+                      <td>&quot;Spot Funnel Drop-Offs Across Your Checkout Pages&quot;</td>
+                      <td><span class="pill pill-tie">TIE</span></td>
+                      <td class="muted">Lead H1 with buyer outcome + concrete mechanism in &lt;= 12 words.</td>
+                    </tr>
+<tr>
+                      <td><strong>2. Copy Quality (Anti-Slop &amp; Fluency)</strong></td>
+                      <td>39/100 (26 clichés)</td>
+                      <td>68/100 avg across 1 rival(s)</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Strip all AI-slop clichés and tighten FK grade below 10.5.</td>
+                    </tr>
+<tr>
+                      <td><strong>3. Customer-Centricity (you:we Ratio)</strong></td>
+                      <td>0.3:1</td>
+                      <td>1.71:1 avg</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Flip brand-centric &quot;we/our&quot; sentences into buyer &quot;you/your&quot; outcomes.</td>
+                    </tr>
+<tr>
+                      <td><strong>4. CTA Action Clarity &amp; Link Health</strong></td>
+                      <td>0/5 value CTAs (1 broken)</td>
+                      <td>75% low-friction value CTAs</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Fix dead CTA links first and swap generic Submit/Learn More CTAs.</td>
+                    </tr>
+<tr>
+                      <td><strong>5. Form Friction Index (Lower Better)</strong></td>
+                      <td>100/100 (1 form(s))</td>
+                      <td>24/100 avg</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Cut signup/lead capture to 1–2 fields with zero upfront phone gate.</td>
+                    </tr>
+<tr>
+                      <td><strong>6. Pricing Transparency &amp; Anchoring</strong></td>
+                      <td>Demo-gated / Opaque</td>
+                      <td>Transparent numeric tiers</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Publish transparent monthly/annual tiers and highlight recommended plan.</td>
+                    </tr>
+<tr>
+                      <td><strong>7. Risk Reversal &amp; Guarantees</strong></td>
+                      <td>0 guarantee(s), 0 trial cue(s)</td>
+                      <td>1 max rival trial/guarantee signal(s)</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Place an unconditional 30-day guarantee + no-credit-card trial near CTAs.</td>
+                    </tr>
+<tr>
+                      <td><strong>8. Social Proof &amp; Trust Signals</strong></td>
+                      <td>0 logos, 0 quotes, 0 certs</td>
+                      <td>Proof index 7 avg</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Anchor claims with attributed testimonials, G2/Capterra ratings &amp; SOC 2 badges.</td>
+                    </tr>
+<tr>
+                      <td><strong>9. Paid Ad &amp; Retargeting Pixels</strong></td>
+                      <td>0 pixel(s)</td>
+                      <td>2 max pixel(s)</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Deploy consent-gated ad pixels on pricing/funnel pages for retargeting.</td>
+                    </tr>
+<tr>
+                      <td><strong>10. Analytics, Replay &amp; A/B Maturity</strong></td>
+                      <td>0 analytics, 0 A/B tools</td>
+                      <td>Maturity index 2</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Pair GA4/PostHog + UTM hidden fields + A/B experimentation SDK.</td>
+                    </tr>
+<tr>
+                      <td><strong>11. Technical SEO &amp; JSON-LD Depth</strong></td>
+                      <td>0 JSON-LD type(s) (none)</td>
+                      <td>3 JSON-LD type(s) on lead rival</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Ship full JSON-LD @graph (Organization, WebSite, SoftwareApplication, FAQPage).</td>
+                    </tr>
+<tr>
+                      <td><strong>12. GEO (/llms.txt) &amp; Speed (TTFB)</strong></td>
+                      <td>llms.txt: NO | 2ms</td>
+                      <td>1/1 have /llms.txt</td>
+                      <td><span class="pill pill-lose">LOSE</span></td>
+                      <td class="muted">Publish /llms.txt and keep HTML TTFB under 500ms.</td>
+                    </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+    <section class="card">
+      <div class="section-head">
+        <h2>Prioritized Final Changes Backlog</h2>
+        <span class="muted small" id="visible-count">Showing 27 of 27 items</span>
+      </div>
+      <div class="filter-bar">
+        <div class="filter-btns" id="prio-filters">
+          <button type="button" class="btn-filter active" data-prio="ALL">All (27)</button>
+          <button type="button" class="btn-filter" data-prio="P0">P0 (9)</button>
+          <button type="button" class="btn-filter" data-prio="P1">P1 (6)</button>
+          <button type="button" class="btn-filter" data-prio="P2">P2 (10)</button>
+          <button type="button" class="btn-filter" data-prio="P3">P3 (2)</button>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <select id="pillar-filter" aria-label="Filter by pillar">
+            <option value="ALL">All Pillars</option>
+            <option value="conversion">Conversion</option>
+            <option value="copy">Copy Quality</option>
+            <option value="seo_geo">SEO &amp; GEO</option>
+            <option value="perf_mobile">Perf &amp; Mobile</option>
+            <option value="a11y_tracking">A11y &amp; Tracking</option>
+            <option value="competitive">Competitive Diff</option>
+          </select>
+          <input id="search-input" type="search" placeholder="Search issues, URLs, fixes..." aria-label="Search changes" />
+        </div>
+      </div>
+      <div id="changes-list">
+        <details class="change-card" data-priority="P0" data-pillar="conversion" data-search="chg-01 fix broken primary cta link returning http 404 conversion cta &quot;get started&quot; points to https://pulseflow.example/start-trial (http 404) point &quot;get started&quot; directly to a live 200 ok signup/checkout route (or restore https://pulseflow.example/start-trial)." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-01</span>
+            <span class="chg-title">Fix broken primary CTA link returning HTTP 404</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 100/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> CRITICAL · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:11</span> <span class="code-badge">src/components/Hero.tsx:12</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>CTA &quot;Get Started&quot; points to https://pulseflow.example/start-trial (HTTP 404)</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Point &quot;Get Started&quot; directly to a live 200 OK signup/checkout route (or restore https://pulseflow.example/start-trial).</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> HTTP HEAD/GET on https://pulseflow.example/start-trial returns 200 OK with zero 404/5xx error.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="conversion" data-search="chg-02 replace generic high-friction ctas with value-first micro-commitments conversion &quot;get started&quot;, &quot;learn more&quot;, &quot;sign up&quot;, &quot;submit&quot; replace generic buttons (&quot;submit&quot;, &quot;learn more&quot;, &quot;sign up&quot;) with specific outcome ctas + reassurance microcopy (e.g., &quot;start free 14-day audit — no credit card&quot;)." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-02</span>
+            <span class="chg-title">Replace generic high-friction CTAs with value-first micro-commitments</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 100/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:11</span> <span class="code-badge">src/components/Hero.tsx:12</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&quot;Get Started&quot;, &quot;Learn More&quot;, &quot;Sign Up&quot;, &quot;Submit&quot;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Replace generic buttons (&quot;Submit&quot;, &quot;Learn More&quot;, &quot;Sign Up&quot;) with specific outcome CTAs + reassurance microcopy (e.g., &quot;Start Free 14-Day Audit — No Credit Card&quot;).</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Zero generic primary CTAs (&quot;Submit&quot;, &quot;Learn More&quot;, &quot;Click Here&quot;) remain in hero or forms.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="perf_mobile" data-search="chg-03 add responsive &lt;meta name=&quot;viewport&quot;&gt; tag for mobile conversion parity perf_mobile &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt; missing on https://pulseflow.example/ insert &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt; inside &lt;head&gt; across all layout templates." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-03</span>
+            <span class="chg-title">Add responsive &lt;meta name=&quot;viewport&quot;&gt; tag for mobile conversion parity</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">perf_mobile</span>
+            <span class="pxl-pill">PXL 80/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> CRITICAL · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt; missing on https://pulseflow.example/</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Insert &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt; inside &lt;head&gt; across all layout templates.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Every HTML page serves &lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="conversion" data-search="chg-04 add explicit risk-reversal guarantee &amp; click-trigger reassurance near ctas conversion 0 money-back guarantees, sla commitments, or &quot;no credit card required&quot; reassurances detected. place a verifiable guarantee (e.g., &quot;14-day free trial • cancel in 1 click • 30-day money-back guarantee&quot;) directly under primary ctas and pricing cards." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-04</span>
+            <span class="chg-title">Add explicit risk-reversal guarantee &amp; click-trigger reassurance near CTAs</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 75/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/pricing.html</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/PricingSection.tsx:5</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Transparent Pricing: Yes | Guarantees: 0</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>0 money-back guarantees, SLA commitments, or &quot;no credit card required&quot; reassurances detected.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Place a verifiable guarantee (e.g., &quot;14-day free trial • Cancel in 1 click • 30-day money-back guarantee&quot;) directly under primary CTAs and pricing cards.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Explicit risk-reversal copy appears adjacent to hero CTA and pricing tiers.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="copy" data-search="chg-05 eliminate 26 ai-slop / corporate clichés hurting buyer trust copy &quot;at the end of the day&quot;, &quot;data-driven insights&quot;, &quot;all-in-one solution&quot;, &quot;comprehensive suite&quot;, &quot;actionable insights&quot; rewrite hero &amp; feature copy using concrete operational outcomes and mechanism proof; strip: at the end of the day, data-driven insights, all-in-one solution, comprehensive suite, actionable insights, state-of-the-art." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-05</span>
+            <span class="chg-title">Eliminate 26 AI-slop / corporate clichés hurting buyer trust</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">copy</span>
+            <span class="pxl-pill">PXL 75/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> CRITICAL · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Copy 68/100 (you:we 1.71:1)</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&quot;at the end of the day&quot;, &quot;data-driven insights&quot;, &quot;all-in-one solution&quot;, &quot;comprehensive suite&quot;, &quot;actionable insights&quot;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Rewrite hero &amp; feature copy using concrete operational outcomes and mechanism proof; strip: at the end of the day, data-driven insights, all-in-one solution, comprehensive suite, actionable insights, state-of-the-art.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Zero banned AI-slop clichés detected by cro-lint.mjs / copy-quality-auditor.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="copy" data-search="chg-06 flip vendor-centric copy (&quot;we/our&quot; dominates; you:we 0.3:1) copy you/your: 3 vs. we/our: 10 (target &gt;= 2.0:1) lead sentences with the buyer’s job-to-be-done (&quot;you/your&quot;) rather than vendor self-description (&quot;we/our&quot;)." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-06</span>
+            <span class="chg-title">Flip vendor-centric copy (&quot;we/our&quot; dominates; you:we 0.3:1)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">copy</span>
+            <span class="pxl-pill">PXL 75/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Copy 68/100 (you:we 1.71:1)</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>you/your: 3 vs. we/our: 10 (target &gt;= 2.0:1)</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Lead sentences with the buyer’s job-to-be-done (&quot;you/your&quot;) rather than vendor self-description (&quot;we/our&quot;).</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Customer-to-brand pronoun ratio &gt;= 2.0:1 across landing pages.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="copy" data-search="chg-07 replace vague intensifiers with specific benchmarks &amp; [insert: verified proof] slots copy 4 concrete proof signals vs. 7 vague intensifiers swap vague modifiers (&quot;fast&quot;, &quot;powerful&quot;, &quot;simple&quot;) with exact milliseconds, step counts, pricing dollars, or [insert: verified metric] placeholders." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-07</span>
+            <span class="chg-title">Replace vague intensifiers with specific benchmarks &amp; [INSERT: verified proof] slots</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">copy</span>
+            <span class="pxl-pill">PXL 75/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/PricingSection.tsx:5</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Copy 68/100 (you:we 1.71:1)</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>4 concrete proof signals vs. 7 vague intensifiers</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Swap vague modifiers (&quot;fast&quot;, &quot;powerful&quot;, &quot;simple&quot;) with exact milliseconds, step counts, pricing dollars, or [INSERT: verified metric] placeholders.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Specificity &amp; Proof subscore &gt;= 16/20 with &lt;= 1 vague intensifier.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="a11y_tracking" data-search="chg-08 install core conversion analytics (ga4 / posthog / plausible + gtm) a11y_tracking 0 web analytics or session-replay scripts detected across scanned pages. deploy ga4 or posthog + conversion event triggers on cta clicks, pricing views, and form submissions." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-08</span>
+            <span class="chg-title">Install core conversion analytics (GA4 / PostHog / Plausible + GTM)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 65/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> CRITICAL · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>0 web analytics or session-replay scripts detected across scanned pages.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Deploy GA4 or PostHog + conversion event triggers on CTA clicks, pricing views, and form submissions.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Analytics tag initializes cleanly with verified pageview and conversion events.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P0" data-pillar="conversion" data-search="chg-09 cut high-friction lead form (7 fields, index 100/100) conversion form on https://pulseflow.example/ has 7 visible fields, asks phone number, asks company/team size; submit: &quot;submit&quot; reduce initial signup/lead capture to &lt;= 2 fields (e.g., work email + optional name), remove mandatory phone gates, and defer enrichment to post-signup onboarding." open>
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p0">P0</span>
+            <span class="ticket-id">CHG-09</span>
+            <span class="chg-title">Cut high-friction lead form (7 fields, Index 100/100)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 55/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> CRITICAL · Medium</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/LeadForm.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Form Friction 24/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Form on https://pulseflow.example/ has 7 visible fields, asks phone number, asks company/team size; submit: &quot;Submit&quot;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Reduce initial signup/lead capture to &lt;= 2 fields (e.g., Work Email + Optional Name), remove mandatory phone gates, and defer enrichment to post-signup onboarding.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Form Friction Index drops below 30/100 with &lt;= 3 visible fields and zero mandatory phone input.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="a11y_tracking" data-search="chg-10 fix 7 unlabeled form input(s) blocking screen-reader conversions a11y_tracking missing &lt;label&gt;/aria-label on: &quot;full_name&quot;, &quot;work_email&quot;, &quot;phone&quot;, &quot;company&quot; associate explicit &lt;label for=&quot;...&quot;&gt; elements (or aria-label attributes) with every visible &lt;input&gt;, &lt;select&gt;, and &lt;textarea&gt;." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-10</span>
+            <span class="chg-title">Fix 7 unlabeled form input(s) blocking screen-reader conversions</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 65/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/LeadForm.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Form Friction 24/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Missing &lt;label&gt;/aria-label on: &quot;full_name&quot;, &quot;work_email&quot;, &quot;phone&quot;, &quot;company&quot;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Associate explicit &lt;label for=&quot;...&quot;&gt; elements (or aria-label attributes) with every visible &lt;input&gt;, &lt;select&gt;, and &lt;textarea&gt;.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> 0 form controls lack associated &lt;label&gt; or aria-label.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="conversion" data-search="chg-11 publish transparent anchor pricing tiers to remove evaluation friction conversion pricing gated behind &quot;contact sales / request demo&quot; with zero numeric tiers found. expose clear tier names, numeric monthly/annual pricing, and an explicit recommended middle anchor tier." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-11</span>
+            <span class="chg-title">Publish transparent anchor pricing tiers to remove evaluation friction</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 55/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/pricing.html</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Medium</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/PricingSection.tsx:5</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Transparent Pricing: Yes | Guarantees: 0</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Pricing gated behind &quot;Contact Sales / Request Demo&quot; with zero numeric tiers found.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Expose clear tier names, numeric monthly/annual pricing, and an explicit recommended middle anchor tier.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Pricing page or section displays concrete numeric tier pricing and billing cadence.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="copy" data-search="chg-12 lower reading complexity from fk grade 11 to &lt;= 10.5 copy flesch-kincaid grade 11 (target 7–10.5 for b2b / saas); avg sentence 13.1 words. break dense sentences under 18 words and replace multi-syllable jargon with plain buyer phrasing." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-12</span>
+            <span class="chg-title">Lower reading complexity from FK Grade 11 to &lt;= 10.5</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">copy</span>
+            <span class="pxl-pill">PXL 55/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Copy 68/100 (you:we 1.71:1)</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Flesch-Kincaid Grade 11 (target 7–10.5 for B2B / SaaS); avg sentence 13.1 words.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Break dense sentences under 18 words and replace multi-syllable jargon with plain buyer phrasing.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Flesch-Kincaid Grade &lt;= 10.5.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="perf_mobile" data-search="chg-13 defer 1 render-blocking &lt;script&gt; tag(s) in &lt;head&gt; perf_mobile &lt;script src=&quot;/assets/bundle.js&quot;&gt; add `defer` or `async` (or `type=&quot;module&quot;`) to non-critical scripts inside &lt;head&gt; so first contentful paint is unblocked." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-13</span>
+            <span class="chg-title">Defer 1 render-blocking &lt;script&gt; tag(s) in &lt;head&gt;</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">perf_mobile</span>
+            <span class="pxl-pill">PXL 55/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&lt;script src=&quot;/assets/bundle.js&quot;&gt;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Add `defer` or `async` (or `type=&quot;module&quot;`) to non-critical scripts inside &lt;head&gt; so First Contentful Paint is unblocked.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Zero synchronous render-blocking &lt;script src&gt; tags inside &lt;head&gt;.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="seo_geo" data-search="chg-14 deploy /llms.txt for ai-search (chatgpt / perplexity / gemini) discovery seo_geo https://pulseflow.example/llms.txt returned http 404 or html fallback publish the auto-generated `generated-fixes/llms.txt` at your domain root summarizing pricing, core product capabilities, and key pages." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-14</span>
+            <span class="chg-title">Deploy /llms.txt for AI-Search (ChatGPT / Perplexity / Gemini) discovery</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">seo_geo</span>
+            <span class="pxl-pill">PXL 40/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/llms.txt</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example llms.txt: Yes | Schemas: 3</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>https://pulseflow.example/llms.txt returned HTTP 404 or HTML fallback</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Publish the auto-generated `generated-fixes/llms.txt` at your domain root summarizing pricing, core product capabilities, and key pages.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> GET /llms.txt returns HTTP 200 OK with text/plain or text/markdown content.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P1" data-pillar="seo_geo" data-search="chg-15 add rich json-ld @graph structured data (organization, website, product/faq) seo_geo 0 &lt;script type=&quot;application/ld+json&quot;&gt; schemas detected across scanned pages. embed the auto-generated `generated-fixes/schema-patch.jsonld` block inside &lt;head&gt; with valid json-ld @graph entities." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p1">P1</span>
+            <span class="ticket-id">CHG-15</span>
+            <span class="chg-title">Add rich JSON-LD @graph structured data (Organization, WebSite, Product/FAQ)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">seo_geo</span>
+            <span class="pxl-pill">PXL 40/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example llms.txt: Yes | Schemas: 3</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>0 &lt;script type=&quot;application/ld+json&quot;&gt; schemas detected across scanned pages.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Embed the auto-generated `generated-fixes/schema-patch.jsonld` block inside &lt;head&gt; with valid JSON-LD @graph entities.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> JSON.parse succeeds on &lt;script type=&quot;application/ld+json&quot;&gt; with &gt;= 2 @graph entity types.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="a11y_tracking" data-search="chg-16 deploy paid retargeting pixel(s) for high-intent pricing/funnel visitor recovery a11y_tracking 0 ad pixels detected (meta pixel, google ads aw-, linkedin insight, tiktok, bing uet). install your active ad channel pixel(s) behind consent management so pricing-page abandoners can be retargeted." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-16</span>
+            <span class="chg-title">Deploy paid retargeting pixel(s) for high-intent pricing/funnel visitor recovery</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 40/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>0 ad pixels detected (Meta Pixel, Google Ads AW-, LinkedIn Insight, TikTok, Bing UET).</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Install your active ad channel pixel(s) behind consent management so pricing-page abandoners can be retargeted.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Relevant ad channel tag(s) fire on pricing and signup pages after consent.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="competitive" data-search="chg-17 close martech attribution &amp; growth stack gap vs. rivalpulse.example competitive rival(s) run google analytics 4 (ga4), google tag manager (gtm), meta pixel (facebook/instagram), linkedin insight tag, hubspot marketing/crm while missing on your site. evaluate and deploy missing high-leverage instrumentation (google analytics 4 (ga4), google tag manager (gtm), meta pixel (facebook/instagram)) aligned with your active channels." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-17</span>
+            <span class="chg-title">Close MarTech attribution &amp; growth stack gap vs. rivalpulse.example</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">competitive</span>
+            <span class="pxl-pill">PXL 40/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> Rival(s) run Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram), LinkedIn Insight Tag, HubSpot Marketing/CRM while missing on your site.</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Rival(s) run Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram), LinkedIn Insight Tag, HubSpot Marketing/CRM while missing on your site.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Evaluate and deploy missing high-leverage instrumentation (Google Analytics 4 (GA4), Google Tag Manager (GTM), Meta Pixel (Facebook/Instagram)) aligned with your active channels.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Core analytics, retargeting pixel(s), and experimentation scripts match or surpass rival visibility.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="seo_geo" data-search="chg-18 fix missing/truncated title, meta description, canonical &amp; opengraph tags seo_geo &lt;title&gt; is 9 chars (target 30–60) | meta description is 0 chars (target 120–160) | missing &lt;link rel=&quot;canonical&quot;&gt; | incomplete opengraph tags | incomplete twitter card tags apply `generated-fixes/meta-tags-patch.html` inside &lt;head&gt; to enforce 30–60 char title, 120–160 char description, canonical, og, and twitter meta tags." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-18</span>
+            <span class="chg-title">Fix missing/truncated Title, Meta Description, Canonical &amp; OpenGraph tags</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">seo_geo</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:3</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&lt;title&gt; is 9 chars (target 30–60) | meta description is 0 chars (target 120–160) | missing &lt;link rel=&quot;canonical&quot;&gt; | incomplete OpenGraph tags | incomplete Twitter Card tags</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Apply `generated-fixes/meta-tags-patch.html` inside &lt;head&gt; to enforce 30–60 char title, 120–160 char description, canonical, OG, and Twitter meta tags.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Title 30–60 chars, meta description 120–160 chars, canonical, OG, and Twitter tags all present.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="seo_geo" data-search="chg-19 add descriptive alt text to 3 image(s) (coverage 50%) seo_geo 3 &lt;img&gt; element(s) missing non-empty alt attributes. add concise, descriptive `alt=&quot;...&quot;` attributes on product screenshots/illustrations and `alt=&quot;&quot;` only for purely decorative icons." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-19</span>
+            <span class="chg-title">Add descriptive alt text to 3 image(s) (coverage 50%)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">seo_geo</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>3 &lt;img&gt; element(s) missing non-empty alt attributes.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Add concise, descriptive `alt=&quot;...&quot;` attributes on product screenshots/illustrations and `alt=&quot;&quot;` only for purely decorative icons.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> 100% of content images include meaningful alt attributes.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="seo_geo" data-search="chg-20 publish missing crawl directives (sitemap.xml) seo_geo robots.txt: present | sitemap.xml: missing serve valid /robots.txt referencing sitemap url and valid xml /sitemap.xml indexing all public funnel pages." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-20</span>
+            <span class="chg-title">Publish missing crawl directives (sitemap.xml)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">seo_geo</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/sitemap.xml</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> LOW · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>robots.txt: present | sitemap.xml: missing</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Serve valid /robots.txt referencing Sitemap URL and valid XML /sitemap.xml indexing all public funnel pages.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Both /robots.txt and /sitemap.xml return HTTP 200 OK.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="perf_mobile" data-search="chg-21 add explicit width/height (3 img) &amp; loading=&quot;lazy&quot; (2 below-fold img) perf_mobile 3 image(s) missing width/height (cls risk); 2 below-fold image(s) missing loading=&quot;lazy&quot; set explicit width/height attributes on all &lt;img&gt; tags to prevent layout shift and add loading=&quot;lazy&quot; decoding=&quot;async&quot; to below-the-fold images." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-21</span>
+            <span class="chg-title">Add explicit width/height (3 img) &amp; loading=&quot;lazy&quot; (2 below-fold img)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">perf_mobile</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>3 image(s) missing width/height (CLS risk); 2 below-fold image(s) missing loading=&quot;lazy&quot;</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Set explicit width/height attributes on all &lt;img&gt; tags to prevent layout shift and add loading=&quot;lazy&quot; decoding=&quot;async&quot; to below-the-fold images.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Every &lt;img&gt; declares width/height and below-fold images declare loading=&quot;lazy&quot;.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="perf_mobile" data-search="chg-22 harden 4 missing http security response headers perf_mobile missing: strict-transport-security (hsts), content-security-policy (csp), x-frame-options, x-content-type-options configure cdn/reverse-proxy response headers for hsts, content-security-policy, x-frame-options: deny, and x-content-type-options: nosniff." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-22</span>
+            <span class="chg-title">Harden 4 missing HTTP security response headers</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">perf_mobile</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Missing: Strict-Transport-Security (HSTS), Content-Security-Policy (CSP), X-Frame-Options, X-Content-Type-Options</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Configure CDN/reverse-proxy response headers for HSTS, Content-Security-Policy, X-Frame-Options: DENY, and X-Content-Type-Options: nosniff.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> All 4 core HTTP security headers present on document responses.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="a11y_tracking" data-search="chg-23 add lang=&quot;en&quot; attribute to root &lt;html&gt; element (wcag 3.1.1) a11y_tracking &lt;html&gt; tag lacks valid lang attribute on https://pulseflow.example/ set &lt;html lang=&quot;en&quot;&gt; (or your primary locale code) on root document element." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-23</span>
+            <span class="chg-title">Add lang=&quot;en&quot; attribute to root &lt;html&gt; element (WCAG 3.1.1)</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:1</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>&lt;html&gt; tag lacks valid lang attribute on https://pulseflow.example/</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Set &lt;html lang=&quot;en&quot;&gt; (or your primary locale code) on root document element.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Every HTML page defines non-empty &lt;html lang=&quot;...&quot;&gt;.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="a11y_tracking" data-search="chg-24 resolve wcag button accessibility / skipped heading levels a11y_tracking empty buttons/links: 0 | heading skips: h1 -&gt; h4 add visible text or aria-label on icon buttons/links and keep heading order strictly sequential (h1 -&gt; h2 -&gt; h3)." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-24</span>
+            <span class="chg-title">Resolve WCAG button accessibility / skipped heading levels</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:12</span> <span class="code-badge">src/components/Hero.tsx:11</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Empty buttons/links: 0 | Heading skips: H1 -&gt; H4</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Add visible text or aria-label on icon buttons/links and keep heading order strictly sequential (H1 -&gt; H2 -&gt; H3).</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> 0 empty buttons/links and 0 skipped heading levels.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P2" data-pillar="a11y_tracking" data-search="chg-25 add hidden utm/click-id fields to lead forms to prevent dark-funnel attribution loss a11y_tracking 1 form(s) scanned with 0 hidden utm_source/utm_medium/utm_campaign/gclid/fbclid capture fields. inject hidden inputs (utm_source, utm_medium, utm_campaign, gclid, fbclid) populated from url query params/cookies." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p2">P2</span>
+            <span class="ticket-id">CHG-25</span>
+            <span class="chg-title">Add hidden UTM/click-ID fields to lead forms to prevent dark-funnel attribution loss</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 20/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> HIGH · Low</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/LeadForm.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>1 form(s) scanned with 0 hidden utm_source/utm_medium/utm_campaign/gclid/fbclid capture fields.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Inject hidden inputs (utm_source, utm_medium, utm_campaign, gclid, fbclid) populated from URL query params/cookies.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Lead form includes hidden UTM attribution inputs populated on page load.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P3" data-pillar="a11y_tracking" data-search="chg-26 add lightweight feature-flag / a/b testing tooling for pxl roadmap execution a11y_tracking 0 a/b testing tools detected (optimizely, vwo, statsig, launchdarkly). connect statsig, posthog experiments, or vwo before launching the 30-day pxl a/b test sprint." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p3">P3</span>
+            <span class="ticket-id">CHG-26</span>
+            <span class="chg-title">Add lightweight feature-flag / A/B testing tooling for PXL roadmap execution</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">a11y_tracking</span>
+            <span class="pxl-pill">PXL 30/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> LOW · Medium</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">index.html:2</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>0 A/B testing tools detected (Optimizely, VWO, Statsig, LaunchDarkly).</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Connect Statsig, PostHog Experiments, or VWO before launching the 30-day PXL A/B test sprint.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> Experiment assignment SDK active on hero &amp; pricing routes.</div>
+        </div>
+      </details>
+<details class="change-card" data-priority="P3" data-pillar="conversion" data-search="chg-27 add attributed customer proof &amp; verified outcome metrics near key ctas conversion found 0 logos, 0 testimonials, 0 numeric claims, 0 certifications. insert real customer quote(s) with full name/role and verifiable outcome stats using [insert: verified customer metric + attribution] slots—never invent stats." >
+        <summary>
+          <div class="chg-left">
+            <span class="prio-badge prio-p3">P3</span>
+            <span class="ticket-id">CHG-27</span>
+            <span class="chg-title">Add attributed customer proof &amp; verified outcome metrics near key CTAs</span>
+          </div>
+          <div class="chg-right">
+            <span class="pill pill-outline">conversion</span>
+            <span class="pxl-pill">PXL 25/100</span>
+          </div>
+        </summary>
+        <div class="chg-body">
+          <div class="kv-grid">
+            <div><span class="kv-label">Affected URL:</span> <span class="mono">https://pulseflow.example/</span></div>
+            <div><span class="kv-label">Severity / Effort:</span> MEDIUM · Medium</div>
+            <div><span class="kv-label">Local Source:</span> <span class="code-badge">src/components/Hero.tsx:6</span></div>
+            <div><span class="kv-label">Rival Benchmark:</span> rivalpulse.example Conv 72/100 | SEO/GEO 80/100</div>
+          </div>
+          <div class="diff-box">
+            <div class="diff-before">
+              <div class="diff-tag">BEFORE // EVIDENCE</div>
+              <p>Found 0 logos, 0 testimonials, 0 numeric claims, 0 certifications.</p>
+            </div>
+            <div class="diff-after">
+              <div class="diff-tag">AFTER // RECOMMENDED FIX</div>
+              <p>Insert real customer quote(s) with full name/role and verifiable outcome stats using [INSERT: verified customer metric + attribution] slots—never invent stats.</p>
+            </div>
+          </div>
+          <div class="qa-line"><strong>QA Verification:</strong> At least 1 attributed testimonial and 1 quantified customer proof metric appear on the page.</div>
+        </div>
+      </details>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Ready-to-Deploy Generated Patches</h2>
+      <div class="patch-tabs">
+        <button type="button" class="btn-filter active" data-tab="llms">llms.txt</button><button type="button" class="btn-filter " data-tab="jsonld">schema-patch.jsonld</button><button type="button" class="btn-filter " data-tab="meta">meta-tags-patch.html</button><button type="button" class="btn-filter " data-tab="ab">ab-test-roadmap.md</button>
+        <button type="button" class="btn-copy" id="copy-patch-btn">Copy Active Patch</button>
+      </div>
+      <pre class="code-panel" id="panel-llms" style="display:block"># PulseFlow
+
+&gt; [INSERT: 1-sentence concrete product summary explaining what you do, for whom, and primary measurable outcome]
+
+## Core Pages
+
+- [Homepage](https://pulseflow.example/)
+- [Pricing](https://pulseflow.example/pricing.html)
+
+## Verified Facts &amp; Support
+
+- Canonical Origin: https://pulseflow.example
+- Certifications Detected: [INSERT: SOC 2 / GDPR / ISO compliance status if applicable]
+- Support Contact: [INSERT: verified support email or documentation URL]
+</pre>
+<pre class="code-panel" id="panel-jsonld" style="display:none">{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example&quot;,
+      &quot;sameAs&quot;: [
+        &quot;[INSERT: official LinkedIn URL]&quot;,
+        &quot;[INSERT: official X or GitHub URL]&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#website&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;SoftwareApplication&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#product&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;applicationCategory&quot;: &quot;BusinessApplication&quot;,
+      &quot;operatingSystem&quot;: &quot;Web&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#faq&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;How quickly can teams set up PulseFlow?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;[INSERT: verified onboarding time and setup steps without unverified guarantees]&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;What is PulseFlow&#39;s cancellation or refund policy?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;[INSERT: verified refund guarantee or cancellation terms]&quot;
+          }
+        }
+      ]
+    }
+  ]
+}</pre>
+<pre class="code-panel" id="panel-meta" style="display:none">&lt;!-- Auto-generated by growth-diff-engine for https://pulseflow.example --&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;meta name=&quot;viewport&quot; content=&quot;width=device-width, initial-scale=1&quot;&gt;
+&lt;title&gt;PulseFlow | Outcome-First Software &amp;amp; Workflow Platform&lt;/title&gt;
+&lt;meta name=&quot;description&quot; content=&quot;PulseFlow helps your team find funnel leaks, simplify signup forms, and ship verified conversion fixes with transparent plans.&quot;&gt;
+&lt;link rel=&quot;canonical&quot; href=&quot;https://pulseflow.example/&quot;&gt;
+&lt;meta property=&quot;og:type&quot; content=&quot;website&quot;&gt;
+&lt;meta property=&quot;og:url&quot; content=&quot;https://pulseflow.example/&quot;&gt;
+&lt;meta property=&quot;og:title&quot; content=&quot;PulseFlow | Outcome-First Software &amp;amp; Workflow Platform&quot;&gt;
+&lt;meta property=&quot;og:description&quot; content=&quot;PulseFlow helps your team find funnel leaks, simplify signup forms, and ship verified conversion fixes with transparent plans.&quot;&gt;
+&lt;meta property=&quot;og:image&quot; content=&quot;https://pulseflow.example/og-image.png&quot;&gt;
+&lt;meta name=&quot;twitter:card&quot; content=&quot;summary_large_image&quot;&gt;
+&lt;meta name=&quot;twitter:title&quot; content=&quot;PulseFlow | Outcome-First Software &amp;amp; Workflow Platform&quot;&gt;
+&lt;meta name=&quot;twitter:description&quot; content=&quot;PulseFlow helps your team find funnel leaks, simplify signup forms, and ship verified conversion fixes with transparent plans.&quot;&gt;
+&lt;meta name=&quot;twitter:image&quot; content=&quot;https://pulseflow.example/og-image.png&quot;&gt;
+&lt;script type=&quot;application/ld+json&quot;&gt;
+{
+  &quot;@context&quot;: &quot;https://schema.org&quot;,
+  &quot;@graph&quot;: [
+    {
+      &quot;@type&quot;: &quot;Organization&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example&quot;,
+      &quot;sameAs&quot;: [
+        &quot;[INSERT: official LinkedIn URL]&quot;,
+        &quot;[INSERT: official X or GitHub URL]&quot;
+      ]
+    },
+    {
+      &quot;@type&quot;: &quot;WebSite&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#website&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;SoftwareApplication&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#product&quot;,
+      &quot;name&quot;: &quot;PulseFlow&quot;,
+      &quot;applicationCategory&quot;: &quot;BusinessApplication&quot;,
+      &quot;operatingSystem&quot;: &quot;Web&quot;,
+      &quot;url&quot;: &quot;https://pulseflow.example/&quot;,
+      &quot;publisher&quot;: {
+        &quot;@id&quot;: &quot;https://pulseflow.example/#organization&quot;
+      }
+    },
+    {
+      &quot;@type&quot;: &quot;FAQPage&quot;,
+      &quot;@id&quot;: &quot;https://pulseflow.example/#faq&quot;,
+      &quot;mainEntity&quot;: [
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;How quickly can teams set up PulseFlow?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;[INSERT: verified onboarding time and setup steps without unverified guarantees]&quot;
+          }
+        },
+        {
+          &quot;@type&quot;: &quot;Question&quot;,
+          &quot;name&quot;: &quot;What is PulseFlow&#39;s cancellation or refund policy?&quot;,
+          &quot;acceptedAnswer&quot;: {
+            &quot;@type&quot;: &quot;Answer&quot;,
+            &quot;text&quot;: &quot;[INSERT: verified refund guarantee or cancellation terms]&quot;
+          }
+        }
+      ]
+    }
+  ]
+}
+&lt;/script&gt;</pre>
+<pre class="code-panel" id="panel-ab" style="display:none"># 30-Day CXL PXL Prioritized A/B Testing Roadmap
+
+&gt; **Target Domain:** `pulseflow.example` | **Baseline Growth Score:** 28/100 | **Mode:** competitive_diff
+
+---
+
+## Experiment #1 (PXL 85/100) — Week 1 (Days 1–7)
+
+- **Target Page &amp; Element:** Homepage — Above-the-Fold Hero H1 &amp; Subheadline
+- **Hypothesis:** If we replace vague/slop hero phrasing (&quot;Unleash Seamless Next-Level Synergy to Revolutionize Yo&quot;) with a &lt;= 12-word buyer-centric outcome + concrete mechanism headline, then homepage-to-signup CTR will increase because visitors pass the 5-second clarity test.
+- **Control (A):** Unleash Seamless Next-Level Synergy to Revolutionize Your Revenue
+- **Variant (B):** Buyer-first &lt;= 12-word outcome headline + 1-sentence mechanism proof + [INSERT: verified benchmark] (0 AI-slop clichés).
+- **Primary KPI:** Hero Primary CTA Click-Through Rate (%)
+- **Guardrail KPI:** Bounce Rate &amp; Qualified Signup Activation (%)
+- **Engineering Effort:** Low
+
+## Experiment #2 (PXL 100/100) — Week 1–2 (Days 5–14)
+
+- **Target Page &amp; Element:** Primary CTA Buttons + Click-Trigger Microcopy
+- **Hypothesis:** If we swap generic/high-friction CTA labels for outcome-specific action copy paired with risk-reversal microcopy (&quot;No credit card • Cancel in 1 click&quot;), then CTA click-to-form start rate will rise because click anxiety drops.
+- **Control (A):** Get Started / Learn More
+- **Variant (B):** &quot;Start Free 14-Day Trial -&gt;&quot; + inline microcopy: &quot;Set up in 2 mins • No credit card required&quot;.
+- **Primary KPI:** Primary CTA Click-to-Form-Start Conversion (%)
+- **Guardrail KPI:** Trial-to-Paid Conversion Rate (avoid low-intent click inflation)
+- **Engineering Effort:** Low
+
+## Experiment #3 (PXL 65/100) — Week 2–3 (Days 10–21)
+
+- **Target Page &amp; Element:** Signup / Lead Capture Form
+- **Hypothesis:** If we reduce form friction from 100/100 to &lt;= 2 visible fields (Work Email + Name) and defer phone/company fields to post-signup onboarding, then form completion rate will increase significantly.
+- **Control (A):** Existing 7-field form
+- **Variant (B):** 2-field Work Email + Name capture with hidden UTM attribution parameters and clear privacy line.
+- **Primary KPI:** Form Start-to-Submit Completion Rate (%)
+- **Guardrail KPI:** Sales-Qualified Lead (SQL) Rate &amp; Enrichment Match Rate
+- **Engineering Effort:** Medium
+
+## Experiment #4 (PXL 75/100) — Week 3 (Days 15–24)
+
+- **Target Page &amp; Element:** Pricing Cards &amp; Guarantee Anchor
+- **Hypothesis:** If we surface Unclaimed Risk-Reversal Guarantee and transparent annual savings beside the recommended middle pricing tier, then pricing-page-to-checkout conversion will rise because switching risk is neutralized vs. rivalpulse.example.
+- **Control (A):** Opaque / demo-gated pricing flow
+- **Variant (B):** 3-tier transparent pricing matrix with highlighted middle tier, annual toggle, and 30-day guarantee badge.
+- **Primary KPI:** Pricing Page to Trial/Checkout Conversion (%)
+- **Guardrail KPI:** 30-Day Refund Rate &amp; Gross Margin per New Customer
+- **Engineering Effort:** Medium
+
+## Experiment #5 (PXL 50/100) — Week 4 (Days 22–30)
+
+- **Target Page &amp; Element:** Below-Hero Social Proof &amp; Comparison Wedge
+- **Hypothesis:** If we place attributed customer outcome quotes and compliance badges immediately beneath the hero CTA rather than burying proof at page bottom, then scroll-to-conversion velocity will increase.
+- **Control (A):** Current unanchored or footer-buried social proof
+- **Variant (B):** Above/near-fold logo strip + attributed metric testimonial card ([INSERT: verified customer quote]) + verified security badge.
+- **Primary KPI:** Overall Visitor-to-Conversion Rate (%)
+- **Guardrail KPI:** Page LCP / Core Web Vitals (&lt; 2.5s)
+- **Engineering Effort:** Low
+</pre>
+    </section>
+  </div>
+
+  <script>
+    (function () {
+      var activePrio = 'ALL';
+      var activePillar = 'ALL';
+      var query = '';
+      var cards = Array.prototype.slice.call(document.querySelectorAll('.change-card'));
+      var countEl = document.getElementById('visible-count');
+
+      function applyFilters() {
+        var shown = 0;
+        cards.forEach(function (card) {
+          var pOk = activePrio === 'ALL' || card.getAttribute('data-priority') === activePrio;
+          var pilOk = activePillar === 'ALL' || card.getAttribute('data-pillar') === activePillar;
+          var qOk = !query || (card.getAttribute('data-search') || '').indexOf(query) !== -1;
+          var vis = pOk && pilOk && qOk;
+          card.style.display = vis ? 'block' : 'none';
+          if (vis) shown += 1;
+        });
+        if (countEl) countEl.textContent = 'Showing ' + shown + ' of ' + cards.length + ' items';
+      }
+
+      document.querySelectorAll('#prio-filters .btn-filter').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          document.querySelectorAll('#prio-filters .btn-filter').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          activePrio = btn.getAttribute('data-prio') || 'ALL';
+          applyFilters();
+        });
+      });
+
+      var pillarSel = document.getElementById('pillar-filter');
+      if (pillarSel) {
+        pillarSel.addEventListener('change', function () {
+          activePillar = pillarSel.value || 'ALL';
+          applyFilters();
+        });
+      }
+
+      var searchEl = document.getElementById('search-input');
+      if (searchEl) {
+        searchEl.addEventListener('input', function () {
+          query = (searchEl.value || '').trim().toLowerCase();
+          applyFilters();
+        });
+      }
+
+      var activeTab = 'llms';
+      document.querySelectorAll('[data-tab]').forEach(function (btn) {
+        btn.addEventListener('click', function () {
+          activeTab = btn.getAttribute('data-tab');
+          document.querySelectorAll('[data-tab]').forEach(function (b) { b.classList.remove('active'); });
+          btn.classList.add('active');
+          document.querySelectorAll('.code-panel').forEach(function (p) { p.style.display = 'none'; });
+          var panel = document.getElementById('panel-' + activeTab);
+          if (panel) panel.style.display = 'block';
+        });
+      });
+
+      var copyBtn = document.getElementById('copy-patch-btn');
+      if (copyBtn) {
+        copyBtn.addEventListener('click', function () {
+          var panel = document.getElementById('panel-' + activeTab);
+          if (!panel) return;
+          var txt = panel.textContent || '';
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText(txt).then(function () {
+              copyBtn.textContent = 'Copied!';
+              setTimeout(function () { copyBtn.textContent = 'Copy Active Patch'; }, 1600);
+            });
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+</html>

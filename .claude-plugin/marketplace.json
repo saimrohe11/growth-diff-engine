@@ -1,0 +1,18 @@
+{
+  "name": "growth-diff-engine-marketplace",
+  "owner": {
+    "name": "saimrohe11",
+    "url": "https://github.com/saimrohe11"
+  },
+  "metadata": {
+    "description": "Own-Site Audit, Competitive Diff, Auto-Patching & Before/After Verification Plugin",
+    "version": "1.0.0"
+  },
+  "plugins": [
+    {
+      "name": "growth-diff-engine",
+      "source": "./",
+      "description": "Audits your brand website + local source codebase, fuses saimrohe11/competitor-xray reports and cro-content-writer quality standards, generates P0-P3 Final Changes Reports & ready-to-deploy technical fixes, and verifies Before/After score deltas."
+    }
+  ]
+}

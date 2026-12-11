@@ -1,0 +1,56 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Growth Diff Engine Final Changes Report Evaluation Rubric",
+  "maxTotalScore": 100,
+  "passThreshold": 85,
+  "dimensions": [
+    {
+      "id": "evidence-and-source-grounding",
+      "name": "Evidence Grounding & Zero-Fabrication Integrity",
+      "maxPoints": 15,
+      "criteria": "Every finding cites an observed sourceUrl and verbatim evidenceSnippet, omits fabricated metrics/testimonials, and uses [INSERT: verified proof] for missing claims."
+    },
+    {
+      "id": "six-pillar-diagnostic-accuracy",
+      "name": "6-Pillar Own-Site Diagnostic Accuracy",
+      "maxPoints": 15,
+      "criteria": "Accurately detects broken CTA links, form friction, AI-slop clichés, missing llms.txt/JSON-LD, render-blocking scripts/CLS, and WCAG/UTM attribution defects."
+    },
+    {
+      "id": "competitive-12-dim-synthesis",
+      "name": "12-Dimension Competitive Win/Tie/Lose Synthesis",
+      "maxPoints": 15,
+      "criteria": "Fuses competitor-xray JSON accurately into Win/Tie/Lose standings, identifies rival blind spots, amplifies unfair advantages, and uncovers market white-space."
+    },
+    {
+      "id": "local-codebase-precision",
+      "name": "Local Repository file:line Mapping Precision",
+      "maxPoints": 10,
+      "criteria": "Maps findings directly to exact component file paths and 1-based line numbers across HTML, JSX/TSX, Vue, Astro, and Markdown sources."
+    },
+    {
+      "id": "pxl-priority-and-roi-rigor",
+      "name": "Hybrid PXL/ICE Triage & Transparent ROI Math",
+      "maxPoints": 15,
+      "criteria": "Ranks changes strictly from P0 to P3 via deterministic PXL scores and presents financial upside solely as Modeled Estimates with visible formulas."
+    },
+    {
+      "id": "ready-to-deploy-technical-patches",
+      "name": "Technical Patch Validity (llms.txt, JSON-LD, Meta HTML)",
+      "maxPoints": 10,
+      "criteria": "Generated llms.txt is grounded in real URLs, schema-patch.jsonld parses cleanly via JSON.parse(), and meta-tags-patch.html satisfies 30-60c title & 120-160c description."
+    },
+    {
+      "id": "cro-rewrite-and-originality-compliance",
+      "name": "CRO Rewrite Briefs & <5% Originality Compliance",
+      "maxPoints": 10,
+      "criteria": "Generates structured cro-content-writer section briefs eliminating banned AI-slop while enforcing < 5% 5-gram overlap and 0 verbatim 8-gram matches."
+    },
+    {
+      "id": "verification-delta-and-html-ux",
+      "name": "Before/After Delta Proof & Self-Contained HTML Dashboard",
+      "maxPoints": 10,
+      "criteria": "Produces an XSS-safe, dark-mode interactive HTML dashboard and objective Before/After verification report catching regressions cleanly."
+    }
+  ]
+}

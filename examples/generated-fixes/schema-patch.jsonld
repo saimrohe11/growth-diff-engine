@@ -1,0 +1,57 @@
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "Organization",
+      "@id": "https://pulseflow.example/#organization",
+      "name": "PulseFlow",
+      "url": "https://pulseflow.example",
+      "sameAs": [
+        "[INSERT: official LinkedIn URL]",
+        "[INSERT: official X or GitHub URL]"
+      ]
+    },
+    {
+      "@type": "WebSite",
+      "@id": "https://pulseflow.example/#website",
+      "url": "https://pulseflow.example",
+      "name": "PulseFlow",
+      "publisher": {
+        "@id": "https://pulseflow.example/#organization"
+      }
+    },
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://pulseflow.example/#product",
+      "name": "PulseFlow",
+      "applicationCategory": "BusinessApplication",
+      "operatingSystem": "Web",
+      "url": "https://pulseflow.example/",
+      "publisher": {
+        "@id": "https://pulseflow.example/#organization"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://pulseflow.example/#faq",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "How quickly can teams set up PulseFlow?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[INSERT: verified onboarding time and setup steps without unverified guarantees]"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "What is PulseFlow's cancellation or refund policy?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "[INSERT: verified refund guarantee or cancellation terms]"
+          }
+        }
+      ]
+    }
+  ]
+}

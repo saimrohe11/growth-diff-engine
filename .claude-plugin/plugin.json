@@ -1,0 +1,24 @@
+{
+  "name": "growth-diff-engine",
+  "version": "1.0.0",
+  "description": "Zero-dependency Own-Site 6-Pillar Auditor, Competitor-X-Ray Diff Engine, Auto-Patch Generator, Interactive Dark-Mode HTML Dashboard, PXL A/B Roadmap & Before/After Delta Verifier.",
+  "author": {
+    "name": "saimrohe11",
+    "url": "https://github.com/saimrohe11/growth-diff-engine"
+  },
+  "license": "MIT",
+  "repository": "https://github.com/saimrohe11/growth-diff-engine",
+  "keywords": [
+    "growth-engineering",
+    "cro",
+    "seo-geo",
+    "competitor-diff",
+    "llms-txt",
+    "json-ld",
+    "pxl-ab-testing",
+    "a11y"
+  ],
+  "skills": [
+    "./skills/growth-diff-engine"
+  ]
+}

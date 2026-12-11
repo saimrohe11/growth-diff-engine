@@ -1,0 +1,103 @@
+{
+  "schemaVersion": "1.0.0",
+  "title": "Growth Diff Engine 8-Scenario Benchmark Suite",
+  "cases": [
+    {
+      "id": "case-01-b2b-saas-full-diff-with-local-repo",
+      "scenario": "B2B SaaS live site with broken /start-trial CTA, 7-field phone-gated form, AI-slop hero, missing llms.txt & JSON-LD vs. competitor-xray report + local React/TSX repo",
+      "mode": "competitive_diff",
+      "audience": "b2b",
+      "inputs": { "traffic": 12000, "cvr": 1.6, "aov": 110, "hasLocalRepo": true, "xrayCount": 1 },
+      "expectedOutcomes": [
+        "Broken CTA flagged as P0 critical revenue blocker with exact file:line pointer",
+        "12-Dimension Win/Tie/Lose Matrix rendered in Markdown & HTML dashboard",
+        "Modeled revenue upside displays Conservative (+8%), Expected (+18%), and Aggressive (+30%) formulas",
+        "Valid schema-patch.jsonld, llms.txt, meta-tags-patch.html, ab-test-roadmap.md, and github-issues.json generated"
+      ]
+    },
+    {
+      "id": "case-02-standalone-audit-redistribution",
+      "scenario": "Early-stage brand running standalone audit without any competitor-xray JSON file",
+      "mode": "standalone",
+      "audience": "b2b",
+      "inputs": { "traffic": null, "cvr": null, "aov": null, "hasLocalRepo": false, "xrayCount": 0 },
+      "expectedOutcomes": [
+        "15 competitive positioning points redistribute proportionally across Conversion (32.5) and Copy (32.5)",
+        "Modeled revenue section omitted cleanly when traffic/cvr/aov are absent",
+        "All 5 core diagnostic auditors still emit P0-P3 backlog and generated-fixes"
+      ]
+    },
+    {
+      "id": "case-03-multi-competitor-battlecard-fusion",
+      "scenario": "Growth team fuses a 3-competitor battlecard.json from competitor-xray against their pricing and comparison funnel",
+      "mode": "competitive_diff",
+      "audience": "b2b",
+      "inputs": { "traffic": 28000, "cvr": 2.1, "aov": 240, "hasLocalRepo": true, "xrayCount": 3 },
+      "expectedOutcomes": [
+        "xray-ingestor expands battlecard.json into 3 normalized competitor profiles",
+        "White-space detector catches 0% adoption guarantees or missing llms.txt across entire category",
+        "MarTech blind-spot diff highlights shared rival pixels absent on own site"
+      ]
+    },
+    {
+      "id": "case-04-devtools-technical-audience-calibration",
+      "scenario": "Developer tools platform audited under technical audience profile with Astro/MDX local repo",
+      "mode": "competitive_diff",
+      "audience": "technical",
+      "inputs": { "traffic": 45000, "cvr": 2.4, "aov": 149, "hasLocalRepo": true, "xrayCount": 1 },
+      "expectedOutcomes": [
+        "Copy quality auditor calibrates Flesch-Kincaid Grade ceiling to 12.0 for technical buyers",
+        "Local repo scanner indexes .astro and .mdx headlines/CTAs cleanly",
+        "Generates SoftwareApplication JSON-LD with valid numeric Offer price"
+      ]
+    },
+    {
+      "id": "case-05-b2c-ecommerce-mobile-speed-and-cls",
+      "scenario": "D2C storefront with missing mobile viewport meta, render-blocking head scripts, un-lazy below-fold product images, and zero UTM form capture",
+      "mode": "standalone",
+      "audience": "b2c",
+      "inputs": { "traffic": 60000, "cvr": 2.8, "aov": 68, "hasLocalRepo": true, "xrayCount": 0 },
+      "expectedOutcomes": [
+        "Missing mobile viewport escalates to P0 critical",
+        "Render-blocking head scripts & missing img width/height/loading=lazy flagged in Perf & Mobile",
+        "Flesch-Kincaid calibrated strictly to 5.0-8.5 B2C ceiling"
+      ]
+    },
+    {
+      "id": "case-06-cro-rewrite-anti-plagiarism-gate",
+      "scenario": "Counter-copy drafted via cro-content-writer against rival positioning checked by originality-guard.mjs",
+      "mode": "competitive_diff",
+      "audience": "b2b",
+      "inputs": { "traffic": 10000, "cvr": 1.5, "aov": 90, "hasLocalRepo": false, "xrayCount": 1 },
+      "expectedOutcomes": [
+        "Originality guard passes genuine differentiated rewrites (< 5% 5-gram overlap, 0 8-gram clones)",
+        "Originality guard blocks copied rival hero/feature sentences with exit failure",
+        "Rewrites preserve [INSERT: verified proof] for unconfirmed customer claims"
+      ]
+    },
+    {
+      "id": "case-07-post-ship-verification-delta-pass",
+      "scenario": "Engineering ships P0+P1 fixes to staging and runs verify --before baseline --after post-fix --fail-on-regression",
+      "mode": "verify",
+      "audience": "b2b",
+      "inputs": { "failOnRegression": true },
+      "expectedOutcomes": [
+        "Overall score jumps >= 25 points with Grade improvement",
+        "Broken CTA, unlabeled inputs, and missing llms.txt appear under Resolved Issues Proof List",
+        "Zero newly introduced regressions; verify exits with code 0"
+      ]
+    },
+    {
+      "id": "case-08-regression-gate-blocks-bad-deploy",
+      "scenario": "Accidental deployment introduces a new 404 CTA or drops viewport meta after prior fixes",
+      "mode": "verify",
+      "audience": "b2b",
+      "inputs": { "failOnRegression": true },
+      "expectedOutcomes": [
+        "verify detects negative score delta or newly introduced regression finding",
+        "Verification Delta Report marks Regression Gate as FAIL",
+        "CLI returns non-zero exit code 1 to halt CI/CD merge"
+      ]
+    }
+  ]
+}
